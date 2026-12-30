@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" data-page="note" data-scene="trace">
+<head>
+  <meta charset="utf-8">
+  <style>@view-transition{navigation:auto}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="把笔记、作业和论文装进同一套模板，还有我最常用的计数模块。">
+  <title>Scripst：A versatile scripting template for Typst typesetting. · AnZreww</title>
+  <link rel="canonical" href="https://an-314.github.io/read-scripst.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="scripts/start.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="strata.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="collections.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="reading.css">
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="campus.css">
+  <link rel="alternate" href="feed.xml" type="application/rss+xml" title="AnZreww">
+  <script src="scripts/content.js" defer></script>
+  <script src="scripts/posts.js" defer></script>
+  <script src="scripts/library.js" defer></script>
+  <script src="scripts/shell.js" defer></script>
+  <script src="scripts/language.js" defer></script>
+  <script src="scripts/optics.js" defer></script>
+  <script src="scripts/editions.js" defer></script>
+  <script src="scripts/iris.js" defer></script>
+  <script src="scripts/strata.js" defer></script>
+  <script src="scripts/renderer.js" defer></script>
+  <script src="scripts/gallery.js" defer></script>
+  <script src="scripts/stage.js" defer></script>
+  <script src="scripts/atlas.js" defer></script>
+  <script src="scripts/collections.js" defer></script>
+  <script src="scripts/reader.js" defer></script>
+  <script src="scripts/archive.js" defer></script>
+  <script src="scripts/plates.js" defer></script>
+  <script src="scripts/passage.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/feedback.js" defer></script>
+  <script src="scripts/app.js" defer blocking="render"></script>
+</head>
+<body>
+  <noscript>
+    <nav><a href="index.html">Home</a> · <a href="research.html">Research</a> · <a href="notes.html">Notes</a> · <a href="work.html">Work</a> · <a href="about.html">About</a> · <a href="portal.html">Portal</a></nav>
+    <p>Enable JavaScript for interactive art, navigation and search.</p>
+  </noscript>
+  <main id="main" tabindex="-1">
+    <div class="pages">
+      <article class="chapter article" data-id="scripst" aria-labelledby="read-title">
+        <div class="article-head">
+          <a class="back-notes" href="notes.html">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <span data-t="notes">Notes</span>
+          </a>
+          <span class="read-category"></span>
+        </div>
+        <h1 id="read-title">Scripst：A versatile scripting template for Typst typesetting.</h1>
+        <div class="article-tools"></div>
+        <div class="prose" lang="zh-CN"><p>在使用了一段时间的<a href="https://typst.app/">typst</a>之后，它逐渐成为了我排版的首选工具。</p>
+<p>在任何场合，只要手头边有一个模板包，我便可以像写 Markdown 一样，用轻量化的标记快速排版。</p>
+<p>但不像 LaTeX 那样，typst 不提供默认模板，这使得我在使用 typst 时，需要自己维护一套模板。</p>
+<p>在经过不断的调优和迭代之后，我终于有了一套自己的 typst 模板，我称之为 Scripts。</p>
+<figure class="foto-legenda">
+	<img loading="lazy" decoding="async" src="assets/img/posts/2025-3-3-scripst/thumbnail.png" alt="Scripst 模板排版示例">
+	<figcaption> <p>Scripst</p>
+	</figcaption>
+</figure>
+<h2 id="scripst-模板">Scripst 模板</h2>
+<p><strong>Scripst</strong> 是一个基于 <strong>Typst</strong> 的模板包，提供了一套简约高效的文档模板，适用于日常文档、作业、笔记、论文等场景。</p>
+<p>我想把这个模板做的看起来轻量简洁，同时又不失优雅。不使用过多的样式，只使用最基本的排版元素，使其能适用于严肃的场合，也能在日常使用中保持舒适的阅读体验。</p>
+<h3 id="特性">特性</h3>
+<ul>
+<li>高扩展性：模块化设计，便于对模板进行扩展
+<ul>
+<li>对于常用的排版元素，提供了模块化的设计，方便后期的维护和扩展</li>
+<li>可以引用这些模块，组合出新的模板样式</li>
+</ul>
+</li>
+<li>多语言设计：针对不同语言进行本地化设计
+<ul>
+<li>提供了四十多种语言的本地化支持，便于多语言文档的排版</li>
+</ul>
+</li>
+<li>新增模块<code>countblock</code>：这是一个可以自定义名称和颜色的模块，内置一个计数器，并且可以在文中随时引用；可以用来做定理、问题、注记等模块
+<ul>
+<li><strong>该模块是我日常使用最多的模块，也是最值得宣传的模块</strong>，尤其是在数学、物理的笔记和作业之中，通过封装计数器，可以方便的引用和管理</li>
+<li>提供了定义任意 block 的接口，对不同类的交叉引用提供了支持</li>
+</ul>
+</li>
+</ul>
+<h3 id="使用-scripst">使用 Scripst</h3>
+<h4 id="引入-scripst-模板">引入 Scripst 模板</h4>
+<p>在 Typst 文件开头引入模板：</p>
+<div class="code-figure"><div class="code-bar"><span>typst</span></div><pre><code class="language-typst">#import &quot;@local/scripst:1.1.0&quot;: *
+</code></pre>
+</div>
+<h4 id="创建-article-文档">创建 <code>article</code> 文档</h4>
+<div class="code-figure"><div class="code-bar"><span>typst</span></div><pre><code class="language-typst">#show: scripst.with(
+  title: [Scripst 的使用方法],
+  info: [这是文章的模板],
+  author: (&quot;作者1&quot;, &quot;作者2&quot;, &quot;作者3&quot;),
+  time: datetime.today().display(),
+  abstract: [摘要内容],
+  keywords: (&quot;关键词1&quot;, &quot;关键词2&quot;, &quot;关键词3&quot;),
+  contents: true,
+  content-depth: 2,
+  matheq-depth: 2,
+  lang: &quot;zh&quot;,
+)
+</code></pre>
+</div>
+<h3 id="模板参数">🔧 模板参数</h3>
+<div class="table-frame"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template</code></td>
+<td><code>str</code></td>
+<td><code>&quot;article&quot;</code></td>
+<td>选择模板 (<code>&quot;article&quot;</code>, <code>&quot;book&quot;</code>, <code>&quot;report&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>文档标题</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>文档副标题或补充信息</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td><code>array</code></td>
+<td><code>()</code></td>
+<td>作者列表</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>文档时间</td>
+</tr>
+<tr>
+<td><code>abstract</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>none</code></td>
+<td>文档摘要</td>
+</tr>
+<tr>
+<td><code>keywords</code></td>
+<td><code>array</code></td>
+<td><code>()</code></td>
+<td>关键词</td>
+</tr>
+<tr>
+<td><code>preface</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>none</code></td>
+<td>前言</td>
+</tr>
+<tr>
+<td><code>font-size</code></td>
+<td><code>length</code></td>
+<td><code>11pt</code></td>
+<td>字体大小</td>
+</tr>
+<tr>
+<td><code>contents</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>是否生成目录</td>
+</tr>
+<tr>
+<td><code>content-depth</code></td>
+<td><code>int</code></td>
+<td><code>2</code></td>
+<td>目录深度</td>
+</tr>
+<tr>
+<td><code>matheq-depth</code></td>
+<td><code>int</code></td>
+<td><code>2</code></td>
+<td>数学公式编号深度</td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>str</code></td>
+<td><code>&quot;zh&quot;</code></td>
+<td>语言 (<code>&quot;zh&quot;</code>, <code>&quot;en&quot;</code>, <code>&quot;fr&quot;</code> 等)</td>
+</tr>
+</tbody>
+</table></div>
+<p>更多详细内容请查看<a href="https://an-314.github.io/scripst/zh">Scripst 的主页</a>以及<a href="https://github.com/An-314/scripst">Scripst 的 GitHub 仓库</a></p>
+<p>期待你的使用和反馈！</p>
+</div><template id="english-text"><div class="prose" lang="en"><p>After using <a href="https://typst.app/">Typst</a> for a while, I started reaching for it first whenever I had something to typeset.</p>
+<p>With a template package to hand, I could lay out almost anything using lightweight markup, much as I would in Markdown.</p>
+<p>Typst, unlike LaTeX, doesn’t give me a default template, so I had to maintain my own.</p>
+<p>After many rounds of fine-tuning, I finally put together a set of Typst templates of my own. I call it Scripst.</p>
+<figure class="foto-legenda">
+	<img loading="lazy" decoding="async" src="assets/img/posts/2025-3-3-scripst/thumbnail.png" alt="An example page set with Scripst">
+	<figcaption> <p>Scripst</p>
+	</figcaption>
+</figure>
+<h2 id="scripst-模板">The Scripst template</h2>
+<p><strong>Scripst</strong> is a template package for <strong>Typst</strong>. It provides simple, efficient layouts for everyday documents, homework, notes and papers.</p>
+<p>I wanted the pages to feel light and spare while retaining a little elegance. I’ve kept the styling to the essentials so it works for formal papers and still feels comfortable to read every day.</p>
+<h3 id="特性">Features</h3>
+<ul>
+<li>A modular design makes it easy to extend the template.
+<ul>
+<li>I’ve put frequently used elements into modules that I can maintain and extend separately.</li>
+<li>You can import these modules and combine them into new layouts.</li>
+</ul>
+</li>
+<li>Localisation for different languages
+<ul>
+<li>The package includes localisations for more than forty languages to help with multilingual documents.</li>
+</ul>
+</li>
+<li>The new <code>countblock</code> module lets you set the name and colour of a block and gives it a built-in counter. You can refer to it from anywhere in the text. I use it for theorems, problems, remarks and more.
+<ul>
+<li><strong>This is the module I use most, and the one I most want to tell people about.</strong> In my maths and physics notes and assignments, keeping the counter inside the block makes references much easier to manage.</li>
+<li>There’s an interface for defining your own blocks, with support for cross-references between different kinds.</li>
+</ul>
+</li>
+</ul>
+<h3 id="使用-scripst">Using Scripst</h3>
+<h4 id="引入-scripst-模板">Import the Scripst template</h4>
+<p>Import the template at the start of your Typst file.</p>
+<div class="code-figure"><div class="code-bar"><span>typst</span></div><pre><code class="language-typst">#import &quot;@local/scripst:1.1.0&quot;: *
+</code></pre>
+</div>
+<h4 id="创建-article-文档">Create an <code>article</code> document</h4>
+<div class="code-figure"><div class="code-bar"><span>typst</span></div><pre><code class="language-typst">#show: scripst.with(
+  title: [Scripst 的使用方法],
+  info: [这是文章的模板],
+  author: (&quot;作者1&quot;, &quot;作者2&quot;, &quot;作者3&quot;),
+  time: datetime.today().display(),
+  abstract: [摘要内容],
+  keywords: (&quot;关键词1&quot;, &quot;关键词2&quot;, &quot;关键词3&quot;),
+  contents: true,
+  content-depth: 2,
+  matheq-depth: 2,
+  lang: &quot;zh&quot;,
+)
+</code></pre>
+</div>
+<h3 id="模板参数">🔧 Template parameters</h3>
+<div class="table-frame"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template</code></td>
+<td><code>str</code></td>
+<td><code>&quot;article&quot;</code></td>
+<td>Choose a template (<code>&quot;article&quot;</code>, <code>&quot;book&quot;</code> or <code>&quot;report&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>Document title</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>Subtitle or additional information</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td><code>array</code></td>
+<td><code>()</code></td>
+<td>List of authors</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>Document date</td>
+</tr>
+<tr>
+<td><code>abstract</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>none</code></td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td><code>keywords</code></td>
+<td><code>array</code></td>
+<td><code>()</code></td>
+<td>Keywords</td>
+</tr>
+<tr>
+<td><code>preface</code></td>
+<td><code>content</code>, <code>str</code>, <code>none</code></td>
+<td><code>none</code></td>
+<td>Preface</td>
+</tr>
+<tr>
+<td><code>font-size</code></td>
+<td><code>length</code></td>
+<td><code>11pt</code></td>
+<td>Font size</td>
+</tr>
+<tr>
+<td><code>contents</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>Generate a table of contents</td>
+</tr>
+<tr>
+<td><code>content-depth</code></td>
+<td><code>int</code></td>
+<td><code>2</code></td>
+<td>Table of contents depth</td>
+</tr>
+<tr>
+<td><code>matheq-depth</code></td>
+<td><code>int</code></td>
+<td><code>2</code></td>
+<td>Equation numbering depth</td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>str</code></td>
+<td><code>&quot;zh&quot;</code></td>
+<td>Language (<code>&quot;zh&quot;</code>, <code>&quot;en&quot;</code>, <code>&quot;fr&quot;</code>, etc.)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For more details, see the <a href="https://an-314.github.io/scripst/zh">Scripst home page</a> and the <a href="https://github.com/An-314/scripst">GitHub repository</a>.</p>
+<p>I hope you’ll give it a try. I’d love to hear how it goes!</p>
+</div></template>
+        <nav hidden class="article-footer" data-label="next" aria-label="Up next">
+          <span data-t="next">Up next</span>
+          <a class="next-post"></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

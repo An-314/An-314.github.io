@@ -1,11 +1,21 @@
----
-layout: null
----
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-	{% for post in site.posts %}
-	  <url>
-		<loc>{{ post.url | prepend: site.baseurl | prepend: site.url }}</loc>
-	  </url>
-	{% endfor %}
+  <url><loc>https://an-314.github.io/</loc></url>
+  <url><loc>https://an-314.github.io/research.html</loc></url>
+  <url><loc>https://an-314.github.io/notes.html</loc></url>
+  <url><loc>https://an-314.github.io/work.html</loc></url>
+  <url><loc>https://an-314.github.io/courses.html</loc></url>
+  <url><loc>https://an-314.github.io/about.html</loc></url>
+  <url><loc>https://an-314.github.io/interests.html</loc></url>
+  <url><loc>https://an-314.github.io/footprints.html</loc></url>
+  <url><loc>https://an-314.github.io/portal.html</loc></url>
+  <url><loc>https://an-314.github.io/studies.html</loc></url>
+  <url><loc>https://an-314.github.io/tags.html</loc></url>
+  <url><loc>https://an-314.github.io/series.html</loc></url>
+  <url><loc>https://an-314.github.io/read-scripst.html</loc></url>
+  <url><loc>https://an-314.github.io/read-typst.html</loc></url>
+  <url><loc>https://an-314.github.io/read-probing.html</loc></url>
+  <url><loc>https://an-314.github.io/read-qr.html</loc></url>
+  <url><loc>https://an-314.github.io/read-latex.html</loc></url>
+  <url><loc>https://an-314.github.io/read-hello.html</loc></url>
 </urlset>

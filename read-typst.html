@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" data-page="note" data-scene="trace">
+<head>
+  <meta charset="utf-8">
+  <style>@view-transition{navigation:auto}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="从 LaTeX 转到 Typst，试着编译第一份文档，逐项对照常用语法。">
+  <title>typst：Hello world · AnZreww</title>
+  <link rel="canonical" href="https://an-314.github.io/read-typst.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="scripts/start.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="strata.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="collections.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="reading.css">
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="campus.css">
+  <link rel="alternate" href="feed.xml" type="application/rss+xml" title="AnZreww">
+  <script src="scripts/content.js" defer></script>
+  <script src="scripts/posts.js" defer></script>
+  <script src="scripts/library.js" defer></script>
+  <script src="scripts/shell.js" defer></script>
+  <script src="scripts/language.js" defer></script>
+  <script src="scripts/optics.js" defer></script>
+  <script src="scripts/editions.js" defer></script>
+  <script src="scripts/iris.js" defer></script>
+  <script src="scripts/strata.js" defer></script>
+  <script src="scripts/renderer.js" defer></script>
+  <script src="scripts/gallery.js" defer></script>
+  <script src="scripts/stage.js" defer></script>
+  <script src="scripts/atlas.js" defer></script>
+  <script src="scripts/collections.js" defer></script>
+  <script src="scripts/reader.js" defer></script>
+  <script src="scripts/archive.js" defer></script>
+  <script src="scripts/plates.js" defer></script>
+  <script src="scripts/passage.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/feedback.js" defer></script>
+  <script src="scripts/app.js" defer blocking="render"></script>
+</head>
+<body>
+  <noscript>
+    <nav><a href="index.html">Home</a> · <a href="research.html">Research</a> · <a href="notes.html">Notes</a> · <a href="work.html">Work</a> · <a href="about.html">About</a> · <a href="portal.html">Portal</a></nav>
+    <p>Enable JavaScript for interactive art, navigation and search.</p>
+  </noscript>
+  <main id="main" tabindex="-1">
+    <div class="pages">
+      <article class="chapter article" data-id="typst" aria-labelledby="read-title">
+        <div class="article-head">
+          <a class="back-notes" href="notes.html">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <span data-t="notes">Notes</span>
+          </a>
+          <span class="read-category"></span>
+        </div>
+        <h1 id="read-title">typst：Hello world</h1>
+        <div class="article-tools"></div>
+        <div class="prose" lang="zh-CN"><p>在使用Latex的过程中遇到了一些令人不太愉悦的问题：</p>
+<ul>
+<li>Latex本身不是一个所见即所得的语言，所以在进行排版的时候需要不断的编译，查看效果；但编译不算及时，尤其是文件很大的时候，本身难以做到局部的编译和更改，每次都要编译整个文件，这样的效率是很低的。查询了一些优化方案：例如换linux系统、制定一些编译参数等等，但是没有本质上解决问题。</li>
+<li>不太好的包管理方案，安装texlive时，所有的包都装在了本地，包的更新和管理都是一个问题。</li>
+<li>一些排版的问题，例如图片位置的调整，表格的调整等等，都需要不断的调整参数，但无法做到所见即所得，这样的过程是很痛苦的。</li>
+<li>不太优美的语法，例如<code>\begin{}</code>和<code>\end{}</code>的嵌套，<code>\</code>的使用等等，都不太符合现代的编程语言的风格。</li>
+</ul>
+<p>前一阵发现了一个新兴的排版语言：<a href="https://typst.app/">typst</a>。该语言很好地解决了上述问题，并且轻便易用，由于极快的编译速度，所见即所得，排版效果很好。</p>
+<p>在typst的语法不同于Latex，更加符合现代编程语言的风格，例如：</p>
+<ul>
+<li>使用<code>=</code>表示标题</li>
+<li>使用<code>$</code>来表示数学公式</li>
+<li>类似markdown的语法：<code>*text*</code>加粗，<code>_text_</code>斜体</li>
+<li>使用<code>//</code>或<code>/*text*/</code>表示注释</li>
+<li>使用<code>#</code>、<code>[]</code>来调用函数或执行脚本</li>
+<li>有些html和css的意味（但不多），比如说可以用<code>#grid</code>来生成块，并用<code>#show</code>、<code>#set</code>来控制样式，但是不像CSS有标签选择器，而是按照作用域来控制样式
+这样的语法更加符合现代编程语言的风格，而且也保留相当大的灵活性。</li>
+</ul>
+<p>它的编译速度很快、<a href="https://github.com/typst/packages">包管理</a>很不错，从Latex转到typst也是非常容易上手的。</p>
+<h2 id="本地部署">本地部署</h2>
+<p>typst是一个在线的排版工具，甚至支持多人协作。</p>
+<p>但是也可以本地部署，可以加载自己的包。</p>
+<p>在<a href="https://github.com/typst/typst">github仓库</a>上下载最新的release，解压后可以看到一个<code>typst</code>的可执行文件，将其加入环境变量，即可在命令行中使用<code>typst</code>命令。</p>
+<p>在命令行中使用<code>typst</code>可以看到一些帮助信息</p>
+<div class="code-figure"><div class="code-bar"><span>shell</span></div><pre><code class="language-shell">The Typst compiler
+
+Usage: typst.exe [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+compile  Compiles an input file into a supported output format [aliases: c]
+watch    Watches an input file and recompiles on changes [aliases: w]
+init     Initializes a new project from a template
+query    Processes an input file to extract provided metadata
+fonts    Lists all discovered fonts <span class="hljs-keyword">in</span> system and custom font paths
+update   Self update the Typst CLI
+<span class="hljs-built_in">help</span>     Print this message or the <span class="hljs-built_in">help</span> of the given subcommand(s)
+
+Options:
+    <span class="hljs-attr">--color</span>[=&lt;WHEN&gt;]  Set when to use color. auto = use color <span class="hljs-keyword">if</span> a capable terminal is detected [default: auto] [possible values: auto, always, never]
+    <span class="hljs-attr">--cert</span> &lt;CERT&gt;     Path to a custom CA certificate to use when making network requests [<span class="hljs-built_in">env</span>: TYPST_CERT=]
+<span class="hljs-attr">-h</span>, <span class="hljs-attr">--help</span>            Print <span class="hljs-built_in">help</span>
+<span class="hljs-attr">-V</span>, <span class="hljs-attr">--version</span>         Print version
+</code></pre>
+</div>
+<p>可以使用<code>typst compile</code>命令来编译文件，使用<code>typst update</code>命令来更新typst。</p>
+<h2 id="vscode插件">Vscode插件</h2>
+<p>在Vscode中搜索<code>typst</code>，可以找到下面的插件：</p>
+<ul>
+<li>Typst LSP</li>
+<li>Typst Preview</li>
+<li>Typst Companion</li>
+</ul>
+<p>安装这些插件，可以在Vscode中使用typst的语法高亮和自动补全，并且可以实时预览，和一键编译。</p>
+<p>另外还推荐一个插件可以实现图片的高效粘贴：</p>
+<ul>
+<li>Paste Image</li>
+</ul>
+<p>这样加入图片只需要一个快捷键即可。</p>
+<h2 id="hello-world">Hello world</h2>
+<p>下面是一个简单的例子：</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown">// main.typ
+= Hello world
+你好，世界！
+</code></pre>
+</div>
+<p>你可以点击插件提供的按钮（在当前文档右上角的预览和编译按钮）编译后得到一个pdf文件。你可以可以在命令行中使用<code>typst compile main.typ</code>命令来编译。</p>
+<p>现在你已经学会了如何使用typst，可以开始你的排版之旅了。</p>
+<h2 id="guide-for-latex-users">Guide for LaTex Users</h2>
+<p>如果你是LaTex的用户，你可以参考<a href="https://typst.app/docs/guides/guide-for-latex-users/">这篇文章</a>来快速上手typst。</p>
+<h3 id="语法对比">语法对比</h3>
+<div class="table-frame"><table>
+<thead>
+<tr>
+<th>元素</th>
+<th>LaTeX</th>
+<th>Typst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加粗</td>
+<td><code>\textbf{strong}</code></td>
+<td><code>*strong*</code></td>
+</tr>
+<tr>
+<td>强调</td>
+<td><code>\emph{emphasis}</code></td>
+<td><code>_emphasis_</code></td>
+</tr>
+<tr>
+<td>等宽字体/代码</td>
+<td><code>\texttt{print(1)}</code></td>
+<td><code>print(1)</code></td>
+</tr>
+<tr>
+<td>链接</td>
+<td><code>\url{https://typst.app}</code></td>
+<td><code>https://typst.app/</code></td>
+</tr>
+<tr>
+<td>标签</td>
+<td><code>\label{intro}</code></td>
+<td><code>&lt;intro&gt;</code></td>
+</tr>
+<tr>
+<td>引用</td>
+<td><code>\ref{intro}</code></td>
+<td><code>@intro</code></td>
+</tr>
+<tr>
+<td>引用</td>
+<td><code>\cite{humphrey97}</code></td>
+<td><code>@humphrey97</code></td>
+</tr>
+<tr>
+<td>列表</td>
+<td><code>itemize</code>环境</td>
+<td><code>- List</code></td>
+</tr>
+<tr>
+<td>编号列表</td>
+<td><code>enumerate</code>环境</td>
+<td><code>+ List</code></td>
+</tr>
+<tr>
+<td>术语列表</td>
+<td><code>description</code>环境</td>
+<td><code>/ Term: List</code></td>
+</tr>
+<tr>
+<td>图片</td>
+<td><code>figure</code>环境</td>
+<td><code>figure</code>函数</td>
+</tr>
+<tr>
+<td>表格</td>
+<td><code>table</code>环境</td>
+<td><code>table</code>函数</td>
+</tr>
+<tr>
+<td>公式</td>
+<td><code>$x$</code>、<code>align</code>/<code>equation</code>环境</td>
+<td><code>$x$</code>、<code>$ x = y $</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>对于一些latex常用的环境，这里给出详细的说明：</p>
+<h3 id="itemize环境与enumerate环境"><code>itemize</code>环境与<code>enumerate</code>环境</h3>
+<p>在typst中，使用<code>-</code>来表示<code>itemize</code>环境，使用<code>+</code>来表示<code>enumerate</code>环境。</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-bullet">-</span> 你好
+<span class="hljs-bullet">-</span> 世界
+</code></pre>
+</div>
+<p>的效果是</p>
+<ul>
+<li>你好</li>
+<li>世界</li>
+</ul>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-bullet">+</span> 你好
+<span class="hljs-bullet">+</span> 世界
+</code></pre>
+</div>
+<p>的效果是</p>
+<ol>
+<li>你好</li>
+<li>世界</li>
+</ol>
+<h3 id="figure环境"><code>figure</code>环境</h3>
+<p>在typst中，使用<code>figure</code>函数来表示<code>figure</code>环境。</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-section">#figure(</span>
+  image(&quot;我是路径&quot;, width: 80%),
+  caption: [
+<span class="hljs-code">    我是图片
+  ],
+)
+</span></code></pre>
+</div>
+<h3 id="table环境"><code>table</code>环境</h3>
+<p>在typst中，使用<code>table</code>函数来表示<code>table</code>环境。</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-section">#figure(</span>
+  table(
+  columns: (auto, auto, auto),
+  inset: 10pt,
+  align: horizon,
+  [1], [2], [3],
+  [4], [5], [6],
+  [7], [8], [9],
+  ),
+  caption: [你是一个表格]
+)
+</code></pre>
+</div>
+<p>表格的呈现是：</p>
+<div class="table-frame"><table>
+<thead>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>并且居中且有caption。</p>
+<h3 id="align环境"><code>align</code>环境</h3>
+<p>公式环境是更容易使用的<code>$x$</code>，<code>$ x = y $</code>分别是行内公式和行间公式。</p>
+<p>行间公式就是多两个空格，也可以写成：</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown">$
+x = y
+$
+</code></pre>
+</div>
+<h3 id="额外的话">额外的话</h3>
+<p>更重要的是，最好通过阅读文档来学习typst的语法，文档中有很多例子，能够帮助你更快地自定义自己的块。</p>
+<p>所有的这些特殊语法都对应一个函数，例如<code>$</code>对应<code>math.equation</code>函数，可以通过<code>#set math.equation</code>来定义样式。</p>
+<h3 id="vscode自动补全">Vscode自动补全</h3>
+<p>我们可以把一些固定的常用的块设置成自动补全。在Vscode中，<code>ctrl+shift+p</code>打开命令面板，输入<code>Snippets: Configure User Snippets</code>，选择<code>typst</code>，在其中添加：</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-punctuation">{</span>
+	<span class="hljs-attr">&quot;Figure Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fig&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;#figure(&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  image(\&quot;\&quot;, width: 80%),&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  caption: [&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  ],&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;)&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a figure template&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Table Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tab&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;#table(&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  columns: (auto, auto, auto),&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  inset: 10pt,&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  align: horizon,&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  [],[],[],&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;)&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a table template&quot;</span>
+	<span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div>
+<p>这样在编写的时候，只需要输入<code>fig</code>或者<code>tab</code>，就可以得到一个模板。可以根据自己的需求添加更多的模板。</p>
+<h2 id="模板与库的使用">模板与库的使用</h2>
+<p>参见<a href="https://github.com/typst/packages">包管理</a>，可以通过</p>
+<div class="code-figure"><div class="code-bar"><span>text</span></div><pre><code>#import &quot;@preview/example:0.1.0&quot;: *
+</code></pre>
+</div>
+<p>来在线引入包。或者</p>
+<div class="code-figure"><div class="code-bar"><span>text</span></div><pre><code>#import &quot;@local/example:0.1.0&quot;: *
+</code></pre>
+</div>
+<p>来引入本地包。</p>
+<p>可以参见我的<a href="https://github.com/An-314/typst-templates">typst模板库</a>，来进行模板的使用。</p>
+<p>你也可以针对我的模板写一个自动补全</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;My Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;temp&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;#import \&quot;@local/mytemplate:1.0.0\&quot;: *&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;#show: project.with(&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   title: [这是一个标题],&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   info: [这是一个副标题],&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   authors: ( ),&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   time: \&quot;这是一个时间\&quot;,&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   abstract: [],&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   keywords: (),&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   contents:true,&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;)&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a template&quot;</span>
+<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+</code></pre>
+</div>
+<p>这样你可以快速引入模板，并且开始编辑了。</p>
+<h2 id="结语">结语</h2>
+<p>typst是一个非常好的排版工具，它的语法简单易懂，排版效果很好，编译速度很快，包管理很方便，本地部署也很简单，非常适合用来写一些平时的文档。</p>
+<p>但正如官方文档所写，这还是一个新兴的排版工具，可能还有一些不够完善的地方：</p>
+<ul>
+<li>Native charts and plots：目前typst不支持直接绘制PGF/TikZ图，但是可以通过引入一些包来实现。</li>
+<li>Change page margins without a pagebreak：目前typst不支持直接改变页面的边距。</li>
+<li>Include PDFs as images：目前typst不支持直接引入pdf文件。</li>
+<li>Page break optimization：目前typst不支持直接控制页面的分页。
+但是瑕不掩瑜，这门语言在排版领域有很大的潜力，值得一试。</li>
+</ul>
+<h2 id="参考">参考</h2>
+<p><a href="https://typst.app/docs">https://typst.app/docs</a></p>
+</div><template id="english-text"><div class="prose" lang="en"><p>A few things made working in LaTeX frustrating for me.</p>
+<ul>
+<li>LaTeX doesn’t give me a live view of the page. I have to compile repeatedly to see my changes, and the wait can be long, especially for large files. It’s hard to recompile just the part I’m editing, so I end up rebuilding the whole file each time. I looked into switching to Linux and adjusting compiler flags, but neither got to the root of the problem.</li>
+<li>Package management is awkward. When I installed TeX Live, all the packages went onto my machine. Keeping them up to date and organised became a job of its own.</li>
+<li>Placing an image or tweaking a table can take many rounds of changing parameters. Doing that without immediate visual feedback is painful.</li>
+<li>The syntax feels awkward too. Nesting <code>\begin{}</code> and <code>\end{}</code> and using <code>\</code> throughout feels far removed from the conventions of modern programming languages.</li>
+</ul>
+<p>A while ago I discovered a new typesetting language called <a href="https://typst.app/">Typst</a>. It handles these problems well and is light and easy to use. Compilation is fast enough to make the preview feel live, and the output looks good.</p>
+<p>Typst’s syntax feels much closer to a modern programming language. Here are a few examples.</p>
+<ul>
+<li>Use <code>=</code> for headings.</li>
+<li>Use <code>$</code> for mathematical expressions.</li>
+<li>Markdown-like syntax gives you <code>*text*</code> for bold and <code>_text_</code> for italics.</li>
+<li>Use <code>//</code> or <code>/*text*/</code> for comments.</li>
+<li>Use <code>#</code> and <code>[]</code> to call functions or run scripts.</li>
+<li>There’s a hint of HTML and CSS here too. For example, I can build a block with <code>#grid</code> and set its appearance with <code>#show</code> and <code>#set</code>. Styles follow scope rather than CSS tag selectors. That gives the syntax a familiar feel and leaves plenty of room for customisation.</li>
+</ul>
+<p>It compiles quickly, <a href="https://github.com/typst/packages">package management</a> works well, and it’s easy to get started if you’re coming from LaTeX.</p>
+<h2 id="本地部署">Running locally</h2>
+<p>Typst is available online and even supports collaboration.</p>
+<p>You can also run it locally and load packages of your own.</p>
+<p>Download the latest release from the <a href="https://github.com/typst/typst">GitHub repository</a>. Unpack it and add the directory containing the <code>typst</code> executable to your PATH so you can run <code>typst</code> from the command line.</p>
+<p>Run <code>typst</code> on the command line to see the help text.</p>
+<div class="code-figure"><div class="code-bar"><span>shell</span></div><pre><code class="language-shell">The Typst compiler
+
+Usage: typst.exe [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+compile  Compiles an input file into a supported output format [aliases: c]
+watch    Watches an input file and recompiles on changes [aliases: w]
+init     Initializes a new project from a template
+query    Processes an input file to extract provided metadata
+fonts    Lists all discovered fonts <span class="hljs-keyword">in</span> system and custom font paths
+update   Self update the Typst CLI
+<span class="hljs-built_in">help</span>     Print this message or the <span class="hljs-built_in">help</span> of the given subcommand(s)
+
+Options:
+    <span class="hljs-attr">--color</span>[=&lt;WHEN&gt;]  Set when to use color. auto = use color <span class="hljs-keyword">if</span> a capable terminal is detected [default: auto] [possible values: auto, always, never]
+    <span class="hljs-attr">--cert</span> &lt;CERT&gt;     Path to a custom CA certificate to use when making network requests [<span class="hljs-built_in">env</span>: TYPST_CERT=]
+<span class="hljs-attr">-h</span>, <span class="hljs-attr">--help</span>            Print <span class="hljs-built_in">help</span>
+<span class="hljs-attr">-V</span>, <span class="hljs-attr">--version</span>         Print version
+</code></pre>
+</div>
+<p>Use <code>typst compile</code> to compile a file and <code>typst update</code> to update Typst.</p>
+<h2 id="vscode插件">VS Code extensions</h2>
+<p>Search for <code>typst</code> in VS Code to find the following extensions.</p>
+<ul>
+<li>Typst LSP</li>
+<li>Typst Preview</li>
+<li>Typst Companion</li>
+</ul>
+<p>These extensions give you syntax highlighting, completion, live previews and one-click compilation in VS Code.</p>
+<p>I also recommend this extension for quickly pasting images.</p>
+<ul>
+<li>Paste Image</li>
+</ul>
+<p>With it, inserting a picture takes a single keyboard shortcut.</p>
+<h2 id="hello-world">Hello world</h2>
+<p>Here’s a small example.</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown">// main.typ
+= Hello world
+你好，世界！
+</code></pre>
+</div>
+<p>Use the extension’s preview and compile buttons at the top right of your document to produce a PDF. You can also run <code>typst compile main.typ</code> from the command line.</p>
+<p>You now know enough Typst to start laying out your own pages.</p>
+<h2 id="guide-for-latex-users">Guide for LaTex Users</h2>
+<p>If you’re coming from LaTeX, <a href="https://typst.app/docs/guides/guide-for-latex-users/">this guide</a> is a quick way to get started.</p>
+<h3 id="语法对比">Syntax comparison</h3>
+<div class="table-frame"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>LaTeX</th>
+<th>Typst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bold</td>
+<td><code>\textbf{strong}</code></td>
+<td><code>*strong*</code></td>
+</tr>
+<tr>
+<td>Emphasis</td>
+<td><code>\emph{emphasis}</code></td>
+<td><code>_emphasis_</code></td>
+</tr>
+<tr>
+<td>Monospace or code</td>
+<td><code>\texttt{print(1)}</code></td>
+<td><code>print(1)</code></td>
+</tr>
+<tr>
+<td>Link</td>
+<td><code>\url{https://typst.app}</code></td>
+<td><code>https://typst.app/</code></td>
+</tr>
+<tr>
+<td>Label</td>
+<td><code>\label{intro}</code></td>
+<td><code>&lt;intro&gt;</code></td>
+</tr>
+<tr>
+<td>Cross-reference</td>
+<td><code>\ref{intro}</code></td>
+<td><code>@intro</code></td>
+</tr>
+<tr>
+<td>Citation</td>
+<td><code>\cite{humphrey97}</code></td>
+<td><code>@humphrey97</code></td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>itemize</code> environment</td>
+<td><code>- List</code></td>
+</tr>
+<tr>
+<td>Numbered list</td>
+<td><code>enumerate</code> environment</td>
+<td><code>+ List</code></td>
+</tr>
+<tr>
+<td>Term list</td>
+<td><code>description</code> environment</td>
+<td><code>/ Term: List</code></td>
+</tr>
+<tr>
+<td>Image</td>
+<td><code>figure</code> environment</td>
+<td><code>figure</code> function</td>
+</tr>
+<tr>
+<td>Table</td>
+<td><code>table</code> environment</td>
+<td><code>table</code> function</td>
+</tr>
+<tr>
+<td>Equation</td>
+<td><code>$x$</code> and the <code>align</code> or <code>equation</code> environments</td>
+<td><code>$x$</code>、<code>$ x = y $</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Let’s take a closer look at a few common LaTeX environments.</p>
+<h3 id="itemize环境与enumerate环境">The <code>itemize</code> and <code>enumerate</code> environments</h3>
+<p>In Typst, <code>-</code> corresponds to the <code>itemize</code> environment and <code>+</code> to the <code>enumerate</code> environment.</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-bullet">-</span> 你好
+<span class="hljs-bullet">-</span> 世界
+</code></pre>
+</div>
+<p>This produces</p>
+<ul>
+<li>Hello</li>
+<li>World</li>
+</ul>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-bullet">+</span> 你好
+<span class="hljs-bullet">+</span> 世界
+</code></pre>
+</div>
+<p>This produces</p>
+<ol>
+<li>Hello</li>
+<li>World</li>
+</ol>
+<h3 id="figure环境">The <code>figure</code> environment</h3>
+<p>The <code>figure</code> function in Typst serves the role of the <code>figure</code> environment.</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-section">#figure(</span>
+  image(&quot;我是路径&quot;, width: 80%),
+  caption: [
+<span class="hljs-code">    我是图片
+  ],
+)
+</span></code></pre>
+</div>
+<h3 id="table环境">The <code>table</code> environment</h3>
+<p>The <code>table</code> function in Typst serves the role of the <code>table</code> environment.</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown"><span class="hljs-section">#figure(</span>
+  table(
+  columns: (auto, auto, auto),
+  inset: 10pt,
+  align: horizon,
+  [1], [2], [3],
+  [4], [5], [6],
+  [7], [8], [9],
+  ),
+  caption: [你是一个表格]
+)
+</code></pre>
+</div>
+<p>Here’s how the table looks.</p>
+<div class="table-frame"><table>
+<thead>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>It’s centred and has a caption.</p>
+<h3 id="align环境">The <code>align</code> environment</h3>
+<p>Maths is straightforward. Use <code>$x$</code> for inline maths and <code>$ x = y $</code> for a displayed equation.</p>
+<p>Those two extra spaces make it a display equation. You can also write it this way.</p>
+<div class="code-figure"><div class="code-bar"><span>markdown</span></div><pre><code class="language-markdown">$
+x = y
+$
+</code></pre>
+</div>
+<h3 id="额外的话">A further note</h3>
+<p>I’d especially recommend learning the syntax by reading the documentation. Its many examples help you get started on your own custom blocks.</p>
+<p>Each of these special forms has a corresponding function. For example, <code>$</code> maps to <code>math.equation</code>, and you can set the style with <code>#set math.equation</code>.</p>
+<h3 id="vscode自动补全">Completion in VS Code</h3>
+<p>We can make snippets for the blocks we use frequently. In VS Code, press <code>ctrl+shift+p</code> to open the command palette, type <code>Snippets: Configure User Snippets</code>, select <code>typst</code> and add the following.</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-punctuation">{</span>
+	<span class="hljs-attr">&quot;Figure Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fig&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;#figure(&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  image(\&quot;\&quot;, width: 80%),&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  caption: [&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  ],&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;)&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a figure template&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Table Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tab&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;#table(&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  columns: (auto, auto, auto),&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  inset: 10pt,&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  align: horizon,&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;  [],[],[],&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;)&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a table template&quot;</span>
+	<span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div>
+<p>Then, while writing, type <code>fig</code> or <code>tab</code> to insert a template. Add more to suit your needs.</p>
+<h2 id="模板与库的使用">Templates and libraries</h2>
+<p>The <a href="https://github.com/typst/packages">package management guide</a> shows how to import an online package with the following line.</p>
+<div class="code-figure"><div class="code-bar"><span>text</span></div><pre><code>#import &quot;@preview/example:0.1.0&quot;: *
+</code></pre>
+</div>
+<p>For a local package, use this instead.</p>
+<div class="code-figure"><div class="code-bar"><span>text</span></div><pre><code>#import &quot;@local/example:0.1.0&quot;: *
+</code></pre>
+</div>
+<p>That imports the package from your machine.</p>
+<p>See my <a href="https://github.com/An-314/typst-templates">Typst template library</a> for examples of how to use templates.</p>
+<p>You can also create a snippet for my template.</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;My Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;temp&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;#import \&quot;@local/mytemplate:1.0.0\&quot;: *&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;#show: project.with(&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   title: [这是一个标题],&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   info: [这是一个副标题],&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   authors: ( ),&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   time: \&quot;这是一个时间\&quot;,&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   abstract: [],&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   keywords: (),&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;   contents:true,&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;)&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a template&quot;</span>
+<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+</code></pre>
+</div>
+<p>That lets you import the template quickly and start editing.</p>
+<h2 id="结语">Final thoughts</h2>
+<p>I’ve found Typst an excellent tool for everyday documents. Its syntax is easy to follow, the output looks good, compilation is fast, and both package management and local setup are straightforward.</p>
+<p>As the documentation points out, Typst is still young. At the time of writing, a few things are missing.</p>
+<ul>
+<li>Native charts and plots. Typst can’t draw PGF/TikZ figures directly, though packages can help.</li>
+<li>Changing page margins without a page break. Typst doesn’t yet support this directly.</li>
+<li>Including PDFs as images. Typst can’t yet import PDF files directly.</li>
+<li>Page break optimisation. Typst doesn’t yet give me direct control over pagination. Even with these limitations, I think the language shows real promise for typesetting and is well worth trying.</li>
+</ul>
+<h2 id="参考">References</h2>
+<p><a href="https://typst.app/docs">https://typst.app/docs</a></p>
+</div></template>
+        <nav hidden class="article-footer" data-label="next" aria-label="Up next">
+          <span data-t="next">Up next</span>
+          <a class="next-post"></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

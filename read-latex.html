@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en" data-page="note" data-scene="trace">
+<head>
+  <meta charset="utf-8">
+  <style>@view-transition{navigation:auto}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="自定义宏、自动补全、Markdown 混排，附上我自己的「头文件」模板。">
+  <title>更舒适地使用LaTeX · AnZreww</title>
+  <link rel="canonical" href="https://an-314.github.io/read-latex.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="scripts/start.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="strata.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="collections.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="reading.css">
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="campus.css">
+  <link rel="alternate" href="feed.xml" type="application/rss+xml" title="AnZreww">
+  <script src="scripts/content.js" defer></script>
+  <script src="scripts/posts.js" defer></script>
+  <script src="scripts/library.js" defer></script>
+  <script src="scripts/shell.js" defer></script>
+  <script src="scripts/language.js" defer></script>
+  <script src="scripts/optics.js" defer></script>
+  <script src="scripts/editions.js" defer></script>
+  <script src="scripts/iris.js" defer></script>
+  <script src="scripts/strata.js" defer></script>
+  <script src="scripts/renderer.js" defer></script>
+  <script src="scripts/gallery.js" defer></script>
+  <script src="scripts/stage.js" defer></script>
+  <script src="scripts/atlas.js" defer></script>
+  <script src="scripts/collections.js" defer></script>
+  <script src="scripts/reader.js" defer></script>
+  <script src="scripts/archive.js" defer></script>
+  <script src="scripts/plates.js" defer></script>
+  <script src="scripts/passage.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/feedback.js" defer></script>
+  <script src="scripts/app.js" defer blocking="render"></script>
+</head>
+<body>
+  <noscript>
+    <nav><a href="index.html">Home</a> · <a href="research.html">Research</a> · <a href="notes.html">Notes</a> · <a href="work.html">Work</a> · <a href="about.html">About</a> · <a href="portal.html">Portal</a></nav>
+    <p>Enable JavaScript for interactive art, navigation and search.</p>
+  </noscript>
+  <main id="main" tabindex="-1">
+    <div class="pages">
+      <article class="chapter article" data-id="latex" aria-labelledby="read-title">
+        <div class="article-head">
+          <a class="back-notes" href="notes.html">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <span data-t="notes">Notes</span>
+          </a>
+          <span class="read-category"></span>
+        </div>
+        <h1 id="read-title">更舒适地使用LaTeX</h1>
+        <div class="article-tools"></div>
+        <div class="prose" lang="zh-CN"><p>刚接触Latex时，发现比起Mincrosft Word，Latex的排版是更方便的。但是随着使用的深入，在编辑文档时往往仍然会被复杂的语法体系困扰，这并没有完全达到Latex的“将排版与内容分离”的理念。</p>
+<p>通过一些设置，我们可能可以较为轻松地进行排版。</p>
+<h2 id="latex自定义宏-头文件-与模板">Latex自定义宏、“头文件”与模板</h2>
+<p>在使用Latex时，我们通常会在文档的开头加入一些“头文件”，例如：</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\documentclass</span>[UTF8]{ctexart}
+<span class="hljs-keyword">\usepackage</span>{amsmath}
+<span class="hljs-keyword">\usepackage</span>{amssymb}
+<span class="hljs-keyword">\usepackage</span>{geometry}
+<span class="hljs-keyword">\geometry</span>{a4paper,scale=0.8}
+<span class="hljs-keyword">\title</span>{更舒适地使用Latex}
+<span class="hljs-keyword">\author</span>{Anzrew}
+<span class="hljs-keyword">\date</span>{<span class="hljs-keyword">\today</span>}
+<span class="hljs-keyword">\begin</span>{document}
+<span class="hljs-keyword">\maketitle</span>
+</code></pre>
+</div>
+<p>特别是引用大量宏包的情况下，前面的“头文件”会变得很长，这样的文档不便于阅读和修改。在刚开始使用时，我总是打开同一个文件，复制粘贴前面的“头文件”，然后再开始写文档。前面很长的“头文件”也会让修改变得困难，并且不够优雅。</p>
+<p>并且对于不同的模板，我们可能需要不同的“头文件”，这样的文档也不便于复用。</p>
+<p>为了提高程序的简洁度和“头文件”的复用性，我们可以将“头文件”单独写成一个文件，放在全局目录下，例如<code>/.../texlive/texmf-local/tex/latex/local/</code>，然后在文档中使用<code>\input{}</code>命令引用这个文件。这样，我们就可以在不同的文档中使用同一个“头文件”了。</p>
+<p>这样我们可以通过头文件来定义不同的模板，并且在合适的时候进行引用。</p>
+<h3 id="头文件-模板的编写">“头文件”模板的编写</h3>
+<p>我们可以将“头文件”模板的编写分为两个部分：宏包的引用和文档的设置。</p>
+<p>下面是一个示例的“头文件”模板：</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% default.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\usepackage</span>{ctex}
+<span class="hljs-keyword">\usepackage</span>{amsmath,amssymb,amsthm,multicol,titlesec,siunitx,graphicx,enumitem,booktabs,hyperref,xcolor,geometry}
+<span class="hljs-comment">%% 定义新定理 %%</span>
+<span class="hljs-keyword">\newtheorem</span>*{example}{例}
+<span class="hljs-keyword">\newtheorem</span>*{note}{注}
+<span class="hljs-comment">%% 设置初始编号 %%</span>
+<span class="hljs-keyword">\setcounter</span>{section}{0}
+<span class="hljs-keyword">\numberwithin</span>{table}{subsection}
+<span class="hljs-keyword">\numberwithin</span>{equation}{subsection}
+<span class="hljs-comment">%% 设置超链接 %%</span>
+<span class="hljs-keyword">\hypersetup</span>{
+    hidelinks, <span class="hljs-comment">% 取消红框</span>
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=black
+}
+<span class="hljs-comment">%% 设置代码环境 %%</span>
+<span class="hljs-keyword">\input</span>{code}
+<span class="hljs-comment">%% 标题 %%</span>
+<span class="hljs-keyword">\title</span>{请输入标题}
+<span class="hljs-keyword">\author</span>{请输入作者}
+<span class="hljs-keyword">\date</span>{<span class="hljs-keyword">\today</span>}
+</code></pre>
+</div>
+<p>也可以在其中交叉引用，更易于维护。</p>
+<p>其中有些函数可以在后文覆盖，例如<code>\title{}</code>、<code>\author{}</code>和<code>\date{}</code>。</p>
+<p>也可以在其中定自定义<a href="#latex自定义宏">宏</a>的内容。</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% code.tex %%%%%%%</span>
+<span class="hljs-keyword">\usepackage</span>{listings}
+<span class="hljs-keyword">\lstdefinestyle</span>{lfonts}{
+  basicstyle   = <span class="hljs-keyword">\scriptsize</span><span class="hljs-keyword">\ttfamily</span>,
+  stringstyle  = <span class="hljs-keyword">\color</span>{purple},
+  keywordstyle = <span class="hljs-keyword">\color</span>{blue!60!black}<span class="hljs-keyword">\bfseries</span>,
+  commentstyle = <span class="hljs-keyword">\color</span>{olive}<span class="hljs-keyword">\scshape</span>,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lnumbers}{
+  numbers     = left,
+  numberstyle = <span class="hljs-keyword">\tiny</span>,
+  numbersep   = 1em,
+  firstnumber = 1,
+  stepnumber  = 1,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{llayout}{
+  breaklines       = true,
+  tabsize          = 2,
+  columns          = spacefixed,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeometry}{
+  xleftmargin      = 20pt,
+  xrightmargin     = 0pt,
+  frame            = tb,
+  framesep         = <span class="hljs-keyword">\fboxsep</span>,
+  framexleftmargin = 20pt,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeneral}{
+  style = lfonts,
+  style = lnumbers,
+  style = llayout,
+  style = lgeometry,
+}
+<span class="hljs-keyword">\lstset</span>{style = lgeneral}
+<span class="hljs-keyword">\lstset</span>{language = C}
+</code></pre>
+</div>
+<ul>
+<li>将配置文件放在<code>/.../texlive/texmf-local/tex/latex/local/</code>（不同操作系统可能不同）中</li>
+<li>打开命令行窗口（以管理员身份运行），执行 <code>texhash</code> 或 <code>mktexlsr</code> 命令以更新TeX的文件数据库</li>
+<li>在文档的导言区使用<code>\input{default}</code>命令引用这个文件</li>
+</ul>
+<h3 id="利用vscode的snippets功能设置自动补全与模板">利用VsCode的Snippets功能设置自动补全与模板</h3>
+<p>在VsCode中，我们可以通过设置Snippets来实现自动补全和模板的功能。</p>
+<p>在VsCode中，我们可以通过<code>Ctrl+Shift+P</code>打开命令面板，然后输入<code>snippets</code>，选择<code>Configure User Snippets</code>，然后选择<code>latex.json</code>，就可以打开<code>latex.json</code>文件了。</p>
+<p>在<code>latex.json</code>文件中，我们可以设置自动补全的功能，例如：</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;\\R&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\\R&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;\\mathbb{R}&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;实数集&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div>
+<p>这样，我们就可以在文档中输入<code>\R</code>，然后按下<code>Tab</code>键，就可以自动补全为<code>\mathbb{R}</code>了。</p>
+<p>我们也可以设置模板的功能，例如：</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;TeX Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;temp&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;\\documentclass[12pt,onecolumn,a4paper]{article}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\input{default}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%%%%%%%%% 正文 %%%%%%%%%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\begin{document}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\title{}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%% 制作标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\maketitle&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%% 制作目录 %%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;% \\tableofcontents %节标题目录&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;% \\listoftables %表格目录&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;% \\listoffigures %图片目录&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%% 节标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\section{title}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\end{document}&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TeX file template&quot;</span>
+<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+</code></pre>
+</div>
+<p>在这里我们直接引用了刚刚才写的“头文件”模板，让整体代码更加简洁。</p>
+<h3 id="latex自定义宏">Latex自定义宏</h3>
+<p>与自动补全类似，Latex中的宏是一种命令，可以用来简化一些常用的命令。例如，我们可以定义一个宏<code>\R</code>，用来表示实数集<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>，这样我们就可以在文档中使用<code>\R</code>来表示<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>了。</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\R</span>}{<span class="hljs-keyword">\mathbb</span>{R}}
+</code></pre>
+</div>
+<p>刚才的“头文件”模板中也定义一些常用的宏，例如：</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% report.tex(的一部分) %%%%%%%</span>
+<span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\generateReportInfo</span>}[7]{
+  <span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\mytitle</span>}{<span class="hljs-params">#1</span>}
+  <span class="hljs-keyword">\title</span>{<span class="hljs-keyword">\heiti</span>{<span class="hljs-keyword">\mytitle</span>}}
+  <span class="hljs-keyword">\author</span>{<span class="hljs-comment">%</span>
+    <span class="hljs-keyword">\begin</span>{tabular}{p{2cm}l}
+      姓<span class="hljs-keyword">\hfill</span> 名 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#2</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      学<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#3</span> <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 日<span class="hljs-keyword">\hfill</span> 期 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#4</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 台<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#5</span> <span class="hljs-keyword">\\</span>
+    <span class="hljs-keyword">\end</span>{tabular}
+  }
+  <span class="hljs-keyword">\date</span>{<span class="hljs-params">#6</span>}
+  
+  <span class="hljs-comment">%% 设置页眉页脚 %%</span>
+  <span class="hljs-keyword">\pagestyle</span>{fancy}
+  <span class="hljs-keyword">\fancyhf</span>{}
+  <span class="hljs-keyword">\fancyhead</span>[L]{<span class="hljs-params">#7</span>}
+  <span class="hljs-keyword">\fancyhead</span>[C]{<span class="hljs-keyword">\mytitle</span>}
+  <span class="hljs-keyword">\fancyhead</span>[R]{<span class="hljs-keyword">\rightmark</span>}
+  <span class="hljs-keyword">\fancypagestyle</span>{plain}{
+    <span class="hljs-keyword">\fancyhf</span>{}
+    <span class="hljs-keyword">\renewcommand</span>{<span class="hljs-keyword">\headrulewidth</span>}{0pt}
+  }
+  <span class="hljs-keyword">\cfoot</span>{<span class="hljs-keyword">\thepage</span>}
+
+  <span class="hljs-keyword">\maketitle</span>
+  <span class="hljs-keyword">\newpage</span>
+}
+</code></pre>
+</div>
+<p>引用“头文件”<code>report</code>之后只用在文档中输入：</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\generateReportInfo</span>{XXXX实验}{A}{1111111}{<span class="hljs-keyword">\Today</span>}{0}{XX实验}{XX实验报告}
+</code></pre>
+</div>
+<p>就可以自动生成实验报告的信息了。</p>
+<p>这样就可以更方便的管理模板，并且可以在不同的文档中复用。从而更集中地在文字而非形式上了。</p>
+<p>目前我正在写我常用的数学公式的宏以及补全，这可以提高我的效率。</p>
+<h2 id="用markdown写latex文档">用markdown写Latex文档</h2>
+<p>在日常编辑时，要频繁使用许多<code>\...{}</code>的指令，尤其是简单地实现制作节标题，插入图片、表格、列表等等。这些指令的使用会浪费时间（即使设置了宏或者代码块地补全），让文档的可读性变差，也会让文档的修改变得困难。</p>
+<p>想用markdown编写，tex编译，这样就可以用更轻便的方式编辑文档了。但是尝试了<code>pandoc</code>等工具后发现，这样的方式并不是很方便（尤其是对中文编码的支持），自定义格式也比较困难。</p>
+<h3 id="markdown宏包">markdown宏包</h3>
+<p>通过<a href="https://github.com/Witiko/markdown">markdown</a>宏包，我们可以使用markdown来写Latex文档，用更轻便的方式编辑文档。</p>
+<p>如下编写“头文件”：</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% md.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\input</span>{default}
+<span class="hljs-keyword">\usepackage</span>{markdown}
+<span class="hljs-comment">% 设置markdown %%</span>
+<span class="hljs-keyword">\markdownSetup</span>{smartEllipses = true}
+<span class="hljs-keyword">\markdownSetup</span>{hashEnumerators = true}
+<span class="hljs-keyword">\markdownSetup</span>{fencedCode = true}
+<span class="hljs-keyword">\markdownSetup</span>{pipeTables = true}
+<span class="hljs-keyword">\markdownSetup</span>{hybrid = true}
+<span class="hljs-keyword">\markdownSetup</span>{
+  renderers = {
+    image = {<span class="hljs-keyword">\begin</span>{figure}[htb]
+      <span class="hljs-keyword">\centering</span>
+      <span class="hljs-keyword">\includegraphics</span>[width = .8<span class="hljs-keyword">\linewidth</span>]{<span class="hljs-params">#3</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\ifx</span><span class="hljs-keyword">\empty</span><span class="hljs-params">#4</span><span class="hljs-keyword">\empty</span><span class="hljs-keyword">\else</span>
+        <span class="hljs-keyword">\caption</span>{<span class="hljs-params">#4</span>}<span class="hljs-keyword">\label</span>{fig:<span class="hljs-params">#1</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\fi</span>
+    <span class="hljs-keyword">\end</span>{figure}},
+  }
+}
+</code></pre>
+</div>
+<p>通过在内置的<code>markdown</code>环境或者插入markdown文件的方式来编写文档。</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\begin</span>{markdown}
+<span class="hljs-params">#</span> 我是一级标题
+<span class="hljs-params">##</span> 我是二级标题
+- 我是列表
+- 我是列表
+<span class="hljs-keyword">\end</span>{markdown}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\markdownInput</span>{markdown.md}
+</code></pre>
+</div>
+<p><code>hybrid = true</code>的选项允许我们在markdown环境中使用Latex指令，例如：</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\begin</span>{markdown}
+<span class="hljs-params">#</span> 我是一级标题
+<span class="hljs-keyword">\begin</span>{equation}
+  <span class="hljs-keyword">\label</span>{eq:1}
+  <span class="hljs-keyword">\frac</span>{<span class="hljs-keyword">\partial</span> u}{<span class="hljs-keyword">\partial</span> t} = <span class="hljs-keyword">\frac</span>{<span class="hljs-keyword">\partial</span><span class="hljs-built_in">^</span>2 u}{<span class="hljs-keyword">\partial</span> x<span class="hljs-built_in">^</span>2}
+<span class="hljs-keyword">\end</span>{equation}
+<span class="hljs-keyword">\end</span>{markdown}
+</code></pre>
+</div>
+<h3 id="编译参数">编译参数</h3>
+<p>使用<code>markdown</code>宏包需要在编译时加入<code>--shell-escape</code>选项，将相应内容交由Lua解释器处理。</p>
+<div class="code-figure"><div class="code-bar"><span>bash</span></div><pre><code class="language-bash">xelatex <span class="hljs-attr">--shell-escape</span> test.tex
+</code></pre>
+</div>
+<p>如果使用VsCode的<code>Latex Workshop</code>插件，可以在<code>settings.json</code>中更改：</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;latex-workshop.latex.tools&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;xelatex&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;xelatex&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;--shell-escape&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-comment">// 添加这一行</span>
+        <span class="hljs-string">&quot;-synctex=1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;-interaction=nonstopmode&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;-file-line-error&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%DOCFILE%&quot;</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+</div>
+<p>参考了<a href="https://liam.page/2020/03/30/writing-manuscript-in-Markdown-and-typesetting-with-LaTeX/">https://liam.page/2020/03/30/writing-manuscript-in-Markdown-and-typesetting-with-LaTeX/</a>的markdown宏包的使用方法。</p>
+<p>通过这样的方式，通过一系列的配置和模板的编写，我们可以更加舒适地使用Latex了。</p>
+<h2 id="附录-我的-头文件-模板">附录：我的“头文件”模板</h2>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% default.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\usepackage</span>{ctex}
+<span class="hljs-keyword">\usepackage</span>{amsmath,amssymb,amsthm,multicol,titlesec,siunitx,graphicx,enumitem,booktabs,hyperref,xcolor,geometry}
+
+<span class="hljs-comment">%% 定义新定理 %%</span>
+<span class="hljs-keyword">\newtheorem</span>*{example}{例}
+<span class="hljs-keyword">\newtheorem</span>*{note}{注}
+
+<span class="hljs-comment">%% 设置初始编号 %%</span>
+<span class="hljs-keyword">\setcounter</span>{section}{0}
+<span class="hljs-keyword">\numberwithin</span>{table}{subsection}
+<span class="hljs-keyword">\numberwithin</span>{equation}{subsection}
+
+<span class="hljs-comment">%% 设置超链接 %%</span>
+<span class="hljs-keyword">\hypersetup</span>{
+    hidelinks, <span class="hljs-comment">% 取消红框</span>
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=black
+}
+
+<span class="hljs-comment">%% 设置代码环境 %%</span>
+<span class="hljs-keyword">\input</span>{code}
+
+<span class="hljs-comment">%% 标题 %%</span>
+<span class="hljs-keyword">\title</span>{请输入标题}
+<span class="hljs-keyword">\author</span>{AnZrew}
+<span class="hljs-keyword">\date</span>{<span class="hljs-keyword">\today</span>}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% code.tex %%%%%%%</span>
+<span class="hljs-keyword">\usepackage</span>{listings}
+
+<span class="hljs-keyword">\lstdefinestyle</span>{lfonts}{
+  basicstyle   = <span class="hljs-keyword">\scriptsize</span><span class="hljs-keyword">\ttfamily</span>,
+  stringstyle  = <span class="hljs-keyword">\color</span>{purple},
+  keywordstyle = <span class="hljs-keyword">\color</span>{blue!60!black}<span class="hljs-keyword">\bfseries</span>,
+  commentstyle = <span class="hljs-keyword">\color</span>{olive}<span class="hljs-keyword">\scshape</span>,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lnumbers}{
+  numbers     = left,
+  numberstyle = <span class="hljs-keyword">\tiny</span>,
+  numbersep   = 1em,
+  firstnumber = 1,
+  stepnumber  = 1,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{llayout}{
+  breaklines       = true,
+  tabsize          = 2,
+  columns          = spacefixed,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeometry}{
+  xleftmargin      = 20pt,
+  xrightmargin     = 0pt,
+  frame            = tb,
+  framesep         = <span class="hljs-keyword">\fboxsep</span>,
+  framexleftmargin = 20pt,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeneral}{
+  style = lfonts,
+  style = lnumbers,
+  style = llayout,
+  style = lgeometry,
+}
+
+<span class="hljs-keyword">\lstset</span>{style = lgeneral}
+<span class="hljs-keyword">\lstset</span>{language = C}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% md.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\input</span>{default}
+<span class="hljs-keyword">\usepackage</span>{markdown}
+
+<span class="hljs-comment">% 设置markdown %%</span>
+
+<span class="hljs-keyword">\markdownSetup</span>{smartEllipses = true}
+<span class="hljs-keyword">\markdownSetup</span>{hashEnumerators = true}
+<span class="hljs-keyword">\markdownSetup</span>{fencedCode = true}
+<span class="hljs-keyword">\markdownSetup</span>{pipeTables = true}
+<span class="hljs-keyword">\markdownSetup</span>{hybrid = true}
+<span class="hljs-keyword">\markdownSetup</span>{
+  renderers = {
+    image = {<span class="hljs-keyword">\begin</span>{figure}[htb]
+      <span class="hljs-keyword">\centering</span>
+      <span class="hljs-keyword">\includegraphics</span>[width = .8<span class="hljs-keyword">\linewidth</span>]{<span class="hljs-params">#3</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\ifx</span><span class="hljs-keyword">\empty</span><span class="hljs-params">#4</span><span class="hljs-keyword">\empty</span><span class="hljs-keyword">\else</span>
+        <span class="hljs-keyword">\caption</span>{<span class="hljs-params">#4</span>}<span class="hljs-keyword">\label</span>{fig:<span class="hljs-params">#1</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\fi</span>
+    <span class="hljs-keyword">\end</span>{figure}},
+  }
+}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% lab-report.tex %%%%%%%</span>
+<span class="hljs-keyword">\input</span>{default}
+<span class="hljs-keyword">\usepackage</span>{fancyhdr}
+<span class="hljs-keyword">\geometry</span>{left=2cm,right=2cm,top=2cm,bottom=2cm}
+<span class="hljs-keyword">\usepackage</span>{tikz}
+
+<span class="hljs-comment">%% 设置标题格式 %%</span>
+<span class="hljs-keyword">\pretitle</span>{<span class="hljs-keyword">\vspace</span>*{<span class="hljs-keyword">\fill</span>}<span class="hljs-keyword">\begin</span>{center}<span class="hljs-keyword">\Huge</span><span class="hljs-keyword">\bfseries</span>}
+    <span class="hljs-keyword">\posttitle</span>{<span class="hljs-keyword">\end</span>{center}<span class="hljs-keyword">\vspace</span>{3cm}}
+    <span class="hljs-keyword">\preauthor</span>{<span class="hljs-keyword">\begin</span>{center}<span class="hljs-keyword">\large</span>}
+    <span class="hljs-keyword">\postauthor</span>{<span class="hljs-keyword">\end</span>{center}<span class="hljs-keyword">\vspace</span>*{<span class="hljs-keyword">\fill</span>}}
+
+<span class="hljs-comment">%% 生成封面 %%</span>
+<span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\generateInfo</span>}[7]{
+  <span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\mytitle</span>}{<span class="hljs-params">#1</span>}
+  <span class="hljs-keyword">\title</span>{<span class="hljs-keyword">\heiti</span>{<span class="hljs-keyword">\mytitle</span>}}
+  <span class="hljs-keyword">\author</span>{<span class="hljs-comment">%</span>
+    <span class="hljs-keyword">\begin</span>{tabular}{p{2cm}l}
+      姓<span class="hljs-keyword">\hfill</span> 名 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#2</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      学<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#3</span> <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 日<span class="hljs-keyword">\hfill</span> 期 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#4</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 台<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#5</span> <span class="hljs-keyword">\\</span>
+    <span class="hljs-keyword">\end</span>{tabular}
+  }
+  <span class="hljs-keyword">\date</span>{<span class="hljs-params">#6</span>}
+  
+  <span class="hljs-comment">%% 设置页眉页脚 %%</span>
+  <span class="hljs-keyword">\pagestyle</span>{fancy}
+  <span class="hljs-keyword">\fancyhf</span>{}
+  <span class="hljs-keyword">\fancyhead</span>[L]{<span class="hljs-params">#7</span>}
+  <span class="hljs-keyword">\fancyhead</span>[C]{<span class="hljs-keyword">\mytitle</span>}
+  <span class="hljs-keyword">\fancyhead</span>[R]{<span class="hljs-keyword">\rightmark</span>}
+
+  <span class="hljs-keyword">\fancypagestyle</span>{plain}{
+    <span class="hljs-keyword">\fancyhf</span>{}
+    <span class="hljs-keyword">\renewcommand</span>{<span class="hljs-keyword">\headrulewidth</span>}{0pt}
+  }
+  <span class="hljs-keyword">\cfoot</span>{<span class="hljs-keyword">\thepage</span>}
+
+  <span class="hljs-keyword">\maketitle</span>
+  <span class="hljs-keyword">\newpage</span>
+}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-comment">// latex.json</span>
+<span class="hljs-punctuation">{</span>
+	<span class="hljs-attr">&quot;TeX Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;temp&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\documentclass[12pt,onecolumn,a4paper]{article}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\input{default}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%%%%%%%%% 正文 %%%%%%%%%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\begin{document}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\title{}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%% 制作标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\maketitle&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%% 制作目录 %%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;% \\tableofcontents %节标题目录&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;% \\listoftables %表格目录&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;% \\listoffigures %图片目录&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%% 节标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\section{title}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{document}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TeX file template&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Section Title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sectitleincontents&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;% \\addcontentsline{toc}{subsection}{title} %把不计入counter的部分加入目录文件(.toc)中，使其出现在目录里&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-string">&quot;% \\subsection*{title}&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a section title&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Code Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;codeblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{lstlisting}[language=C++]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;printf(\&quot;Hello World!\&quot;);&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{lstlisting}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a code block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Enumerate List&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enumlist&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{enumerate}[itemsep=0pt,parsep=0pt]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{enumerate}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an enumerated list&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Itemize List&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;itemlist&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{itemize}[itemsep=0pt,parsep=0pt]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{itemize}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an itemized list&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Example Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;exblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{example}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    example&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    哈哈哈，我疯了&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{example}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an example block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Quotation Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;quotblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{quotation}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    quotation&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{quotation}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a quotation block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Equation Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eqblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{equation}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    a^2+b^2=c^2 \\Rightarrow 3^2+4^2=5^2&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\label{EquationTest}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{equation}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an equation block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Figure Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;figblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{figure}[h]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\centering \\includegraphics[scale=]{图片名字}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\caption{caption}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{figure}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a figure block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Table Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tableblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{table}[h]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\centering&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\setlength{\\tabcolsep}{5mm}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\begin{tabular}{cc}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;        \\toprule&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;         &amp;  \\\\&quot;</span><span class="hljs-punctuation">,</span> 
+			<span class="hljs-string">&quot;        \\midrule&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;         &amp; \\\\&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;         &amp; \\\\&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;        \\bottomrule&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\end{tabular}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\caption{}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{table}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a table block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Bibliography Without BibTeX&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;thebibliography&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{thebibliography}{99}&quot;</span><span class="hljs-punctuation">,</span>  
+			<span class="hljs-string">&quot;    \\bibitem{ref1}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\bibitem{ref2}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{thebibliography}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a bibliography without BibTeX&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Hyperlink&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hyperlink&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\url{&lt;网址&gt;}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\href{URL}{text}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\hyperref[&lt;标签&gt;]{&lt;文字&gt;}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert hyperlink references&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Cross Reference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;crossref&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\label{test:test}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;~\\ref{test:test}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;~\\pageref{test:test}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert cross references&quot;</span>
+	<span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div>
+</div><template id="english-text"><div class="prose" lang="en"><p>When I first tried LaTeX, I found it easier to lay out a document than in Microsoft Word. As I used it more, though, I still found myself wrestling with the syntax while writing. It fell a little short of the promise of separating content from presentation.</p>
+<p>A few changes to the setup can make typesetting a lot more comfortable.</p>
+<h2 id="latex自定义宏-头文件-与模板">LaTeX macros, header files and templates</h2>
+<p>I usually start a LaTeX document with a “header” like this.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\documentclass</span>[UTF8]{ctexart}
+<span class="hljs-keyword">\usepackage</span>{amsmath}
+<span class="hljs-keyword">\usepackage</span>{amssymb}
+<span class="hljs-keyword">\usepackage</span>{geometry}
+<span class="hljs-keyword">\geometry</span>{a4paper,scale=0.8}
+<span class="hljs-keyword">\title</span>{更舒适地使用Latex}
+<span class="hljs-keyword">\author</span>{Anzrew}
+<span class="hljs-keyword">\date</span>{<span class="hljs-keyword">\today</span>}
+<span class="hljs-keyword">\begin</span>{document}
+<span class="hljs-keyword">\maketitle</span>
+</code></pre>
+</div>
+<p>Once a document uses lots of packages, that header gets very long. Reading and editing it becomes awkward. At first, I always opened the same old file, copied its header and pasted it into a new document before I could start writing. That left me with a long, unwieldy preamble in every file.</p>
+<p>Different templates can also call for different headers, which makes the documents harder to reuse.</p>
+<p>To keep the code short and make the header reusable, put it in a separate file in a shared directory such as <code>/.../texlive/texmf-local/tex/latex/local/</code>. Include it in the document with <code>\input{}</code>. Then several documents can share a single header.</p>
+<p>Now we can define different templates in separate header files and load the one we need.</p>
+<h3 id="头文件-模板的编写">Writing a header template</h3>
+<p>I divide a header template into two parts, one for loading packages and one for document settings.</p>
+<p>Here’s a sample header template.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% default.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\usepackage</span>{ctex}
+<span class="hljs-keyword">\usepackage</span>{amsmath,amssymb,amsthm,multicol,titlesec,siunitx,graphicx,enumitem,booktabs,hyperref,xcolor,geometry}
+<span class="hljs-comment">%% 定义新定理 %%</span>
+<span class="hljs-keyword">\newtheorem</span>*{example}{例}
+<span class="hljs-keyword">\newtheorem</span>*{note}{注}
+<span class="hljs-comment">%% 设置初始编号 %%</span>
+<span class="hljs-keyword">\setcounter</span>{section}{0}
+<span class="hljs-keyword">\numberwithin</span>{table}{subsection}
+<span class="hljs-keyword">\numberwithin</span>{equation}{subsection}
+<span class="hljs-comment">%% 设置超链接 %%</span>
+<span class="hljs-keyword">\hypersetup</span>{
+    hidelinks, <span class="hljs-comment">% 取消红框</span>
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=black
+}
+<span class="hljs-comment">%% 设置代码环境 %%</span>
+<span class="hljs-keyword">\input</span>{code}
+<span class="hljs-comment">%% 标题 %%</span>
+<span class="hljs-keyword">\title</span>{请输入标题}
+<span class="hljs-keyword">\author</span>{请输入作者}
+<span class="hljs-keyword">\date</span>{<span class="hljs-keyword">\today</span>}
+</code></pre>
+</div>
+<p>You can also have these files include one another to make maintenance easier.</p>
+<p>You can override some settings later, including <code>\title{}</code>, <code>\author{}</code> and <code>\date{}</code>.</p>
+<p>This is also a good place to define custom <a href="#latex自定义宏">macros</a>.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% code.tex %%%%%%%</span>
+<span class="hljs-keyword">\usepackage</span>{listings}
+<span class="hljs-keyword">\lstdefinestyle</span>{lfonts}{
+  basicstyle   = <span class="hljs-keyword">\scriptsize</span><span class="hljs-keyword">\ttfamily</span>,
+  stringstyle  = <span class="hljs-keyword">\color</span>{purple},
+  keywordstyle = <span class="hljs-keyword">\color</span>{blue!60!black}<span class="hljs-keyword">\bfseries</span>,
+  commentstyle = <span class="hljs-keyword">\color</span>{olive}<span class="hljs-keyword">\scshape</span>,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lnumbers}{
+  numbers     = left,
+  numberstyle = <span class="hljs-keyword">\tiny</span>,
+  numbersep   = 1em,
+  firstnumber = 1,
+  stepnumber  = 1,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{llayout}{
+  breaklines       = true,
+  tabsize          = 2,
+  columns          = spacefixed,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeometry}{
+  xleftmargin      = 20pt,
+  xrightmargin     = 0pt,
+  frame            = tb,
+  framesep         = <span class="hljs-keyword">\fboxsep</span>,
+  framexleftmargin = 20pt,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeneral}{
+  style = lfonts,
+  style = lnumbers,
+  style = llayout,
+  style = lgeometry,
+}
+<span class="hljs-keyword">\lstset</span>{style = lgeneral}
+<span class="hljs-keyword">\lstset</span>{language = C}
+</code></pre>
+</div>
+<ul>
+<li>Put the configuration file in <code>/.../texlive/texmf-local/tex/latex/local/</code>. The location may differ between operating systems.</li>
+<li>Open a command prompt as administrator and run <code>texhash</code> or <code>mktexlsr</code> to update TeX’s file database.</li>
+<li>Use <code>\input{default}</code> in the preamble to include the file.</li>
+</ul>
+<h3 id="利用vscode的snippets功能设置自动补全与模板">Using VS Code snippets for completion and templates</h3>
+<p>Snippets in VS Code can provide both completions and document templates.</p>
+<p>Open the command palette with <code>Ctrl+Shift+P</code>, type <code>snippets</code>, choose <code>Configure User Snippets</code> and then <code>latex.json</code>. That opens the <code>latex.json</code> file.</p>
+<p>In <code>latex.json</code>, we can define a completion like this.</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;\\R&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\\R&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;\\mathbb{R}&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;实数集&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div>
+<p>Now type <code>\R</code> in a document and press <code>Tab</code> to expand it to <code>\mathbb{R}</code>.</p>
+<p>We can also set up a template. Here’s an example.</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;TeX Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;temp&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;\\documentclass[12pt,onecolumn,a4paper]{article}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\input{default}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%%%%%%%%% 正文 %%%%%%%%%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\begin{document}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\title{}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%% 制作标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\maketitle&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%% 制作目录 %%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;% \\tableofcontents %节标题目录&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;% \\listoftables %表格目录&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;% \\listoffigures %图片目录&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%% 节标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\section{title}&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;\\end{document}&quot;</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TeX file template&quot;</span>
+<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+</code></pre>
+</div>
+<p>I’ve included the header we just wrote to keep the rest of the code short.</p>
+<h3 id="latex自定义宏">Custom LaTeX macros</h3>
+<p>Much like a completion, a LaTeX macro can give a common command a shorter name. For example, we can define <code>\R</code> for the set of real numbers <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>. Then we can type <code>\R</code> whenever we want <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb{R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\R</span>}{<span class="hljs-keyword">\mathbb</span>{R}}
+</code></pre>
+</div>
+<p>The header template above also defines some frequently used macros. Here’s an example.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% report.tex(的一部分) %%%%%%%</span>
+<span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\generateReportInfo</span>}[7]{
+  <span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\mytitle</span>}{<span class="hljs-params">#1</span>}
+  <span class="hljs-keyword">\title</span>{<span class="hljs-keyword">\heiti</span>{<span class="hljs-keyword">\mytitle</span>}}
+  <span class="hljs-keyword">\author</span>{<span class="hljs-comment">%</span>
+    <span class="hljs-keyword">\begin</span>{tabular}{p{2cm}l}
+      姓<span class="hljs-keyword">\hfill</span> 名 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#2</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      学<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#3</span> <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 日<span class="hljs-keyword">\hfill</span> 期 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#4</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 台<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#5</span> <span class="hljs-keyword">\\</span>
+    <span class="hljs-keyword">\end</span>{tabular}
+  }
+  <span class="hljs-keyword">\date</span>{<span class="hljs-params">#6</span>}
+  
+  <span class="hljs-comment">%% 设置页眉页脚 %%</span>
+  <span class="hljs-keyword">\pagestyle</span>{fancy}
+  <span class="hljs-keyword">\fancyhf</span>{}
+  <span class="hljs-keyword">\fancyhead</span>[L]{<span class="hljs-params">#7</span>}
+  <span class="hljs-keyword">\fancyhead</span>[C]{<span class="hljs-keyword">\mytitle</span>}
+  <span class="hljs-keyword">\fancyhead</span>[R]{<span class="hljs-keyword">\rightmark</span>}
+  <span class="hljs-keyword">\fancypagestyle</span>{plain}{
+    <span class="hljs-keyword">\fancyhf</span>{}
+    <span class="hljs-keyword">\renewcommand</span>{<span class="hljs-keyword">\headrulewidth</span>}{0pt}
+  }
+  <span class="hljs-keyword">\cfoot</span>{<span class="hljs-keyword">\thepage</span>}
+
+  <span class="hljs-keyword">\maketitle</span>
+  <span class="hljs-keyword">\newpage</span>
+}
+</code></pre>
+</div>
+<p>After including the <code>report</code> header, all we have to write in the document is the following.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\generateReportInfo</span>{XXXX实验}{A}{1111111}{<span class="hljs-keyword">\Today</span>}{0}{XX实验}{XX实验报告}
+</code></pre>
+</div>
+<p>That fills in the lab report information automatically.</p>
+<p>This makes it easier to manage templates and reuse them across documents. I can spend more time on the words and less on the formatting.</p>
+<p>I’m working on macros and completions for the mathematical expressions I use most often, which should speed up my writing.</p>
+<h2 id="用markdown写latex文档">Writing LaTeX documents in Markdown</h2>
+<p>When I write, I keep having to type commands in the form <code>\...{}</code> for simple things like section headings, figures, tables and lists. Even with macros and snippets, they take time and make the document harder to read and edit.</p>
+<p>I wanted to write in Markdown and let TeX typeset the result. After trying tools like <code>pandoc</code>, I found the process awkward, especially with Chinese text encoding. Custom formatting was also difficult.</p>
+<h3 id="markdown宏包">The markdown package</h3>
+<p>The <a href="https://github.com/Witiko/markdown">markdown</a> package lets us use Markdown inside a LaTeX document for a lighter editing experience.</p>
+<p>Set up the header like this.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% md.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\input</span>{default}
+<span class="hljs-keyword">\usepackage</span>{markdown}
+<span class="hljs-comment">% 设置markdown %%</span>
+<span class="hljs-keyword">\markdownSetup</span>{smartEllipses = true}
+<span class="hljs-keyword">\markdownSetup</span>{hashEnumerators = true}
+<span class="hljs-keyword">\markdownSetup</span>{fencedCode = true}
+<span class="hljs-keyword">\markdownSetup</span>{pipeTables = true}
+<span class="hljs-keyword">\markdownSetup</span>{hybrid = true}
+<span class="hljs-keyword">\markdownSetup</span>{
+  renderers = {
+    image = {<span class="hljs-keyword">\begin</span>{figure}[htb]
+      <span class="hljs-keyword">\centering</span>
+      <span class="hljs-keyword">\includegraphics</span>[width = .8<span class="hljs-keyword">\linewidth</span>]{<span class="hljs-params">#3</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\ifx</span><span class="hljs-keyword">\empty</span><span class="hljs-params">#4</span><span class="hljs-keyword">\empty</span><span class="hljs-keyword">\else</span>
+        <span class="hljs-keyword">\caption</span>{<span class="hljs-params">#4</span>}<span class="hljs-keyword">\label</span>{fig:<span class="hljs-params">#1</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\fi</span>
+    <span class="hljs-keyword">\end</span>{figure}},
+  }
+}
+</code></pre>
+</div>
+<p>Write inside the supplied <code>markdown</code> environment or include an external Markdown file.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\begin</span>{markdown}
+<span class="hljs-params">#</span> 我是一级标题
+<span class="hljs-params">##</span> 我是二级标题
+- 我是列表
+- 我是列表
+<span class="hljs-keyword">\end</span>{markdown}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\markdownInput</span>{markdown.md}
+</code></pre>
+</div>
+<p>The <code>hybrid = true</code> option lets us use LaTeX commands inside Markdown. Here’s an example.</p>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-keyword">\begin</span>{markdown}
+<span class="hljs-params">#</span> 我是一级标题
+<span class="hljs-keyword">\begin</span>{equation}
+  <span class="hljs-keyword">\label</span>{eq:1}
+  <span class="hljs-keyword">\frac</span>{<span class="hljs-keyword">\partial</span> u}{<span class="hljs-keyword">\partial</span> t} = <span class="hljs-keyword">\frac</span>{<span class="hljs-keyword">\partial</span><span class="hljs-built_in">^</span>2 u}{<span class="hljs-keyword">\partial</span> x<span class="hljs-built_in">^</span>2}
+<span class="hljs-keyword">\end</span>{equation}
+<span class="hljs-keyword">\end</span>{markdown}
+</code></pre>
+</div>
+<h3 id="编译参数">Compiler options</h3>
+<p>For this setup with the <code>markdown</code> package, I compile with <code>--shell-escape</code> so the Lua interpreter can process the relevant content.</p>
+<div class="code-figure"><div class="code-bar"><span>bash</span></div><pre><code class="language-bash">xelatex <span class="hljs-attr">--shell-escape</span> test.tex
+</code></pre>
+</div>
+<p>If you use the <code>Latex Workshop</code> extension in VS Code, you can make the following change in <code>settings.json</code>.</p>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-attr">&quot;latex-workshop.latex.tools&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;xelatex&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;xelatex&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;--shell-escape&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-comment">// 添加这一行</span>
+        <span class="hljs-string">&quot;-synctex=1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;-interaction=nonstopmode&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;-file-line-error&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;%DOCFILE%&quot;</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+</div>
+<p>I followed the discussion of the markdown package at <a href="https://liam.page/2020/03/30/writing-manuscript-in-Markdown-and-typesetting-with-LaTeX/">https://liam.page/2020/03/30/writing-manuscript-in-Markdown-and-typesetting-with-LaTeX/</a>.</p>
+<p>With these settings and templates in place, I find LaTeX much more comfortable to use.</p>
+<h2 id="附录-我的-头文件-模板">Appendix · My header templates</h2>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% default.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\usepackage</span>{ctex}
+<span class="hljs-keyword">\usepackage</span>{amsmath,amssymb,amsthm,multicol,titlesec,siunitx,graphicx,enumitem,booktabs,hyperref,xcolor,geometry}
+
+<span class="hljs-comment">%% 定义新定理 %%</span>
+<span class="hljs-keyword">\newtheorem</span>*{example}{例}
+<span class="hljs-keyword">\newtheorem</span>*{note}{注}
+
+<span class="hljs-comment">%% 设置初始编号 %%</span>
+<span class="hljs-keyword">\setcounter</span>{section}{0}
+<span class="hljs-keyword">\numberwithin</span>{table}{subsection}
+<span class="hljs-keyword">\numberwithin</span>{equation}{subsection}
+
+<span class="hljs-comment">%% 设置超链接 %%</span>
+<span class="hljs-keyword">\hypersetup</span>{
+    hidelinks, <span class="hljs-comment">% 取消红框</span>
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=black
+}
+
+<span class="hljs-comment">%% 设置代码环境 %%</span>
+<span class="hljs-keyword">\input</span>{code}
+
+<span class="hljs-comment">%% 标题 %%</span>
+<span class="hljs-keyword">\title</span>{请输入标题}
+<span class="hljs-keyword">\author</span>{AnZrew}
+<span class="hljs-keyword">\date</span>{<span class="hljs-keyword">\today</span>}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% code.tex %%%%%%%</span>
+<span class="hljs-keyword">\usepackage</span>{listings}
+
+<span class="hljs-keyword">\lstdefinestyle</span>{lfonts}{
+  basicstyle   = <span class="hljs-keyword">\scriptsize</span><span class="hljs-keyword">\ttfamily</span>,
+  stringstyle  = <span class="hljs-keyword">\color</span>{purple},
+  keywordstyle = <span class="hljs-keyword">\color</span>{blue!60!black}<span class="hljs-keyword">\bfseries</span>,
+  commentstyle = <span class="hljs-keyword">\color</span>{olive}<span class="hljs-keyword">\scshape</span>,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lnumbers}{
+  numbers     = left,
+  numberstyle = <span class="hljs-keyword">\tiny</span>,
+  numbersep   = 1em,
+  firstnumber = 1,
+  stepnumber  = 1,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{llayout}{
+  breaklines       = true,
+  tabsize          = 2,
+  columns          = spacefixed,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeometry}{
+  xleftmargin      = 20pt,
+  xrightmargin     = 0pt,
+  frame            = tb,
+  framesep         = <span class="hljs-keyword">\fboxsep</span>,
+  framexleftmargin = 20pt,
+}
+<span class="hljs-keyword">\lstdefinestyle</span>{lgeneral}{
+  style = lfonts,
+  style = lnumbers,
+  style = llayout,
+  style = lgeometry,
+}
+
+<span class="hljs-keyword">\lstset</span>{style = lgeneral}
+<span class="hljs-keyword">\lstset</span>{language = C}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% md.tex %%%%%%%</span>
+<span class="hljs-comment">%% 引用宏包 %%</span>
+<span class="hljs-keyword">\input</span>{default}
+<span class="hljs-keyword">\usepackage</span>{markdown}
+
+<span class="hljs-comment">% 设置markdown %%</span>
+
+<span class="hljs-keyword">\markdownSetup</span>{smartEllipses = true}
+<span class="hljs-keyword">\markdownSetup</span>{hashEnumerators = true}
+<span class="hljs-keyword">\markdownSetup</span>{fencedCode = true}
+<span class="hljs-keyword">\markdownSetup</span>{pipeTables = true}
+<span class="hljs-keyword">\markdownSetup</span>{hybrid = true}
+<span class="hljs-keyword">\markdownSetup</span>{
+  renderers = {
+    image = {<span class="hljs-keyword">\begin</span>{figure}[htb]
+      <span class="hljs-keyword">\centering</span>
+      <span class="hljs-keyword">\includegraphics</span>[width = .8<span class="hljs-keyword">\linewidth</span>]{<span class="hljs-params">#3</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\ifx</span><span class="hljs-keyword">\empty</span><span class="hljs-params">#4</span><span class="hljs-keyword">\empty</span><span class="hljs-keyword">\else</span>
+        <span class="hljs-keyword">\caption</span>{<span class="hljs-params">#4</span>}<span class="hljs-keyword">\label</span>{fig:<span class="hljs-params">#1</span>}<span class="hljs-comment">%</span>
+      <span class="hljs-keyword">\fi</span>
+    <span class="hljs-keyword">\end</span>{figure}},
+  }
+}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>latex</span></div><pre><code class="language-latex"><span class="hljs-comment">%%%%%%% lab-report.tex %%%%%%%</span>
+<span class="hljs-keyword">\input</span>{default}
+<span class="hljs-keyword">\usepackage</span>{fancyhdr}
+<span class="hljs-keyword">\geometry</span>{left=2cm,right=2cm,top=2cm,bottom=2cm}
+<span class="hljs-keyword">\usepackage</span>{tikz}
+
+<span class="hljs-comment">%% 设置标题格式 %%</span>
+<span class="hljs-keyword">\pretitle</span>{<span class="hljs-keyword">\vspace</span>*{<span class="hljs-keyword">\fill</span>}<span class="hljs-keyword">\begin</span>{center}<span class="hljs-keyword">\Huge</span><span class="hljs-keyword">\bfseries</span>}
+    <span class="hljs-keyword">\posttitle</span>{<span class="hljs-keyword">\end</span>{center}<span class="hljs-keyword">\vspace</span>{3cm}}
+    <span class="hljs-keyword">\preauthor</span>{<span class="hljs-keyword">\begin</span>{center}<span class="hljs-keyword">\large</span>}
+    <span class="hljs-keyword">\postauthor</span>{<span class="hljs-keyword">\end</span>{center}<span class="hljs-keyword">\vspace</span>*{<span class="hljs-keyword">\fill</span>}}
+
+<span class="hljs-comment">%% 生成封面 %%</span>
+<span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\generateInfo</span>}[7]{
+  <span class="hljs-keyword">\newcommand</span>{<span class="hljs-keyword">\mytitle</span>}{<span class="hljs-params">#1</span>}
+  <span class="hljs-keyword">\title</span>{<span class="hljs-keyword">\heiti</span>{<span class="hljs-keyword">\mytitle</span>}}
+  <span class="hljs-keyword">\author</span>{<span class="hljs-comment">%</span>
+    <span class="hljs-keyword">\begin</span>{tabular}{p{2cm}l}
+      姓<span class="hljs-keyword">\hfill</span> 名 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#2</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      学<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#3</span> <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 日<span class="hljs-keyword">\hfill</span> 期 <span class="hljs-built_in">&amp;</span> : {<span class="hljs-keyword">\kaishu</span> <span class="hljs-params">#4</span>} <span class="hljs-keyword">\\</span> 
+      <span class="hljs-built_in">&amp;</span> <span class="hljs-keyword">\\</span>
+      实<span class="hljs-keyword">\hfill</span> 验<span class="hljs-keyword">\hfill</span> 台<span class="hljs-keyword">\hfill</span> 号 <span class="hljs-built_in">&amp;</span> : <span class="hljs-params">#5</span> <span class="hljs-keyword">\\</span>
+    <span class="hljs-keyword">\end</span>{tabular}
+  }
+  <span class="hljs-keyword">\date</span>{<span class="hljs-params">#6</span>}
+  
+  <span class="hljs-comment">%% 设置页眉页脚 %%</span>
+  <span class="hljs-keyword">\pagestyle</span>{fancy}
+  <span class="hljs-keyword">\fancyhf</span>{}
+  <span class="hljs-keyword">\fancyhead</span>[L]{<span class="hljs-params">#7</span>}
+  <span class="hljs-keyword">\fancyhead</span>[C]{<span class="hljs-keyword">\mytitle</span>}
+  <span class="hljs-keyword">\fancyhead</span>[R]{<span class="hljs-keyword">\rightmark</span>}
+
+  <span class="hljs-keyword">\fancypagestyle</span>{plain}{
+    <span class="hljs-keyword">\fancyhf</span>{}
+    <span class="hljs-keyword">\renewcommand</span>{<span class="hljs-keyword">\headrulewidth</span>}{0pt}
+  }
+  <span class="hljs-keyword">\cfoot</span>{<span class="hljs-keyword">\thepage</span>}
+
+  <span class="hljs-keyword">\maketitle</span>
+  <span class="hljs-keyword">\newpage</span>
+}
+</code></pre>
+</div>
+<div class="code-figure"><div class="code-bar"><span>json</span></div><pre><code class="language-json"><span class="hljs-comment">// latex.json</span>
+<span class="hljs-punctuation">{</span>
+	<span class="hljs-attr">&quot;TeX Template&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;temp&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\documentclass[12pt,onecolumn,a4paper]{article}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\input{default}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%%%%%%%%% 正文 %%%%%%%%%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\begin{document}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\title{}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%% 制作标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\maketitle&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%% 制作目录 %%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;% \\tableofcontents %节标题目录&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;% \\listoftables %表格目录&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;% \\listoffigures %图片目录&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;%% 节标题 %%&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\section{title}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{document}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TeX file template&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Section Title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sectitleincontents&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;% \\addcontentsline{toc}{subsection}{title} %把不计入counter的部分加入目录文件(.toc)中，使其出现在目录里&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-string">&quot;% \\subsection*{title}&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a section title&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Code Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;codeblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{lstlisting}[language=C++]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;printf(\&quot;Hello World!\&quot;);&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{lstlisting}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a code block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Enumerate List&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enumlist&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{enumerate}[itemsep=0pt,parsep=0pt]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{enumerate}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an enumerated list&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Itemize List&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;itemlist&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{itemize}[itemsep=0pt,parsep=0pt]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\item &quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{itemize}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an itemized list&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Example Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;exblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{example}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    example&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    哈哈哈，我疯了&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{example}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an example block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Quotation Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;quotblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{quotation}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    quotation&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{quotation}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a quotation block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Equation Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eqblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{equation}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    a^2+b^2=c^2 \\Rightarrow 3^2+4^2=5^2&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\label{EquationTest}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{equation}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert an equation block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Figure Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;figblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{figure}[h]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\centering \\includegraphics[scale=]{图片名字}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\caption{caption}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{figure}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a figure block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Table Block&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tableblock&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{table}[h]&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\centering&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\setlength{\\tabcolsep}{5mm}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\begin{tabular}{cc}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;        \\toprule&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;         &amp;  \\\\&quot;</span><span class="hljs-punctuation">,</span> 
+			<span class="hljs-string">&quot;        \\midrule&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;         &amp; \\\\&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;         &amp; \\\\&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;        \\bottomrule&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\end{tabular}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\caption{}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{table}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a table block&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Bibliography Without BibTeX&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;thebibliography&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\begin{thebibliography}{99}&quot;</span><span class="hljs-punctuation">,</span>  
+			<span class="hljs-string">&quot;    \\bibitem{ref1}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;    \\bibitem{ref2}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\end{thebibliography}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert a bibliography without BibTeX&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Hyperlink&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hyperlink&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\url{&lt;网址&gt;}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\href{URL}{text}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;\\hyperref[&lt;标签&gt;]{&lt;文字&gt;}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert hyperlink references&quot;</span>
+	<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+	<span class="hljs-attr">&quot;Cross Reference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+		<span class="hljs-attr">&quot;prefix&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;crossref&quot;</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;body&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+			<span class="hljs-string">&quot;\\label{test:test}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;~\\ref{test:test}&quot;</span><span class="hljs-punctuation">,</span>
+			<span class="hljs-string">&quot;~\\pageref{test:test}&quot;</span>
+		<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+		<span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Insert cross references&quot;</span>
+	<span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div>
+</div></template>
+        <nav hidden class="article-footer" data-label="next" aria-label="Up next">
+          <span data-t="next">Up next</span>
+          <a class="next-post"></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

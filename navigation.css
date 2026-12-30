@@ -1,0 +1,270 @@
+/* The live, temporary canvas and the menu sit above both page snapshots.
+   Animations below all share a linear timeline. No timer delays navigation. */
+.turn-rule{display:none;pointer-events:none}
+:root.page-turn{--turn-time:.76s;--exit:ridgeOut;--entry:ridgeIn;--flow:1;--backdrop:var(--paper)}
+:root.page-turn[data-direction=back]{--flow:-1}
+:root.page-turn .turn-rule{
+  position:fixed;display:block;inset:0;width:100%;height:100%;z-index:-1;view-transition-name:rail;
+}
+:root.page-turn .site-header{view-transition-name:masthead;transition:none}
+:root.page-turn .site-header :is(.main-nav,.nav-current,.main-nav a){transition:none}
+:root.turn-in.tab-change .nav-current{animation:tabTravel .43s cubic-bezier(.3,.72,.19,1) both}
+:root[data-scene=trace].turn-in.tab-change .nav-current{animation-timing-function:steps(15);animation-duration:.26s}
+@keyframes tabTravel{from{translate:var(--tab-start,0%) 0}to{translate:0 0}}
+:root.page-turn::view-transition{pointer-events:none}
+:root.page-turn::view-transition-group(root){z-index:1;animation-duration:var(--turn-time)}
+:root.page-turn::view-transition-group(rail){z-index:2;animation:none;inset:0;transform:none}
+:root.page-turn::view-transition-group(masthead){z-index:4;animation-duration:.36s;animation-timing-function:var(--ease)}
+:root.page-turn::view-transition-image-pair(masthead),:root.page-turn::view-transition-image-pair(rail){isolation:isolate}
+:root.page-turn::view-transition-old(masthead),:root.page-turn::view-transition-old(rail){animation:none;opacity:0}
+:root.page-turn::view-transition-new(masthead){animation:none;mix-blend-mode:normal}
+:root.page-turn::view-transition{background:var(--backdrop)}
+:root.page-turn::view-transition-new(rail){mix-blend-mode:normal;animation:passage var(--turn-time) linear both}
+@keyframes passage{0%,100%{opacity:0}4%,95%{opacity:1}}
+:root[data-scene].page-turn::view-transition-old(root){
+  z-index:0;mix-blend-mode:normal;animation:var(--exit) var(--turn-time) linear both
+}
+:root[data-scene].page-turn::view-transition-new(root){
+  z-index:1;mix-blend-mode:normal;animation:var(--entry) var(--turn-time) linear both
+}
+
+/* Strata. Change elevation behind four overlapping ridges. */
+@keyframes ridgeOut{
+  0%{transform:none;opacity:1}
+  42%{transform:translateY(calc(-7% * var(--flow)));opacity:1}
+  49%,100%{transform:translateY(calc(-9% * var(--flow)));opacity:0}
+}
+@keyframes ridgeIn{
+  0%,40%{transform:translateY(calc(9% * var(--flow)));opacity:0}
+  48%{transform:translateY(calc(7% * var(--flow)));opacity:1;animation-timing-function:cubic-bezier(.15,.58,.2,1)}
+  100%{transform:none;opacity:1}
+}
+
+/* Iris. Move the existing optical element from its true viewport bounds
+   into the chapter title. Keep the same incoming surface alive throughout. */
+:root[data-optic].page-turn{
+  --turn-time:.815s;--exit:enterLens;--entry:exitLens;--backdrop:#080911;
+  --iris-ease:cubic-bezier(.38,.01,.2,1)
+}
+:root[data-optic=inside].page-turn{--turn-time:.62s;--iris-ease:cubic-bezier(.25,.58,.2,1)}
+:root[data-optic] .iris-bridge{view-transition-name:optic;pointer-events:none}
+:root[data-optic]::view-transition-group(optic){
+  z-index:2;mix-blend-mode:screen;animation-duration:var(--turn-time);animation-timing-function:var(--iris-ease)
+}
+:root[data-optic]::view-transition-image-pair(optic){isolation:isolate;animation:irisCarry var(--turn-time) linear both}
+:root[data-optic]::view-transition-old(optic),:root[data-optic]::view-transition-new(optic){
+  object-fit:fill;mix-blend-mode:plus-lighter;width:100%;height:100%;animation:irisLand var(--turn-time) linear both
+}
+:root[data-optic]::view-transition-old(optic){animation-name:irisDepart}
+:root[data-optic=leave]::view-transition-old(optic),:root[data-optic=return]::view-transition-new(optic){
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 11%,#000 89%,transparent);
+  mask-composite:intersect
+}
+:root[data-optic=inside]::view-transition-old(optic){animation:none;opacity:0}
+:root[data-optic=inside]::view-transition-new(optic){animation:none;opacity:1}
+/* An off-screen title has no counterpart: expose only the full-resolution
+   artwork in place. No thumbnail is stretched into a full-screen image. */
+:root[data-optic]::view-transition-new(optic):only-child{
+  animation:irisExposure var(--turn-time) linear both
+}
+:root[data-optic]::view-transition-old(optic):only-child{
+  animation:irisExposure var(--turn-time) linear both reverse
+}
+@keyframes irisExposure{
+  0%,10%{opacity:0;transform:scale(.84) rotate(calc(4deg * var(--flow)))}
+  65%{opacity:1}
+  100%{opacity:1;transform:none}
+}
+@keyframes irisCarry{
+  0%,100%{transform:none}
+  38%{transform:rotate(calc(-2.5deg * var(--flow))) scale(1.066)}
+  68%{transform:rotate(calc(-1.3deg * var(--flow))) scale(1.031)}
+}
+/* In portrait the home composition leaves the top third for the name.
+   Keep the two optical centres registered as the captured bounds change. */
+@media(max-aspect-ratio:103/100){
+  :root[data-optic=leave]{--centre-gap:9.6%}
+  :root[data-optic=return]{--centre-gap:-9.6%}
+  :root[data-optic=return]::view-transition-old(optic){--plate-ratio:.53}
+  :root[data-optic=leave]::view-transition-new(optic){--plate-ratio:.53}
+}
+@keyframes irisDepart{
+  0%{opacity:1;translate:none;scale:1}
+  25%{opacity:1}
+  36%{scale:1 var(--plate-ratio,1)}
+  73%,100%{opacity:0;translate:0 calc(-1 * var(--centre-gap,0%));scale:1 var(--plate-ratio,1)}
+}
+@keyframes irisLand{
+  0%{opacity:0;translate:0 var(--centre-gap,0%);scale:1 var(--plate-ratio,1)}
+  25%{opacity:0}
+  43%{scale:1 var(--plate-ratio,1)}
+  73%,100%{opacity:1;translate:none;scale:1}
+}
+@keyframes enterLens{
+  0%{opacity:1;transform:none}
+  37%,100%{opacity:0;transform:translateY(calc(-1.7vh * var(--flow)))}
+}
+@keyframes exitLens{
+  0%,36%{opacity:0;transform:translateY(calc(2.1vh * var(--flow)));animation-timing-function:cubic-bezier(.23,.61,.24,1)}
+  94%,100%{opacity:1;transform:none}
+}
+
+/* Folio. Ink, stock and the next page pivot around the same binding. */
+:root[data-scene=print].page-turn{--turn-time:.72s;--exit:closeFolio;--entry:openFolio;--backdrop:#ff4215}
+@keyframes closeFolio{
+  from{transform:none;opacity:1;animation-timing-function:ease-in}
+  43%{transform:perspective(88vw) translateX(calc(-10% * var(--flow))) rotateY(calc(17deg * var(--flow))) rotate(calc(-3deg * var(--flow)));opacity:1}
+  48%,100%{opacity:0}
+}
+@keyframes openFolio{
+  0%,42%{opacity:0;transform:translateX(calc(9% * var(--flow))) rotate(calc(4deg * var(--flow)))}
+  49%{opacity:1;transform:translateX(calc(6% * var(--flow))) rotate(calc(2deg * var(--flow)));animation-timing-function:cubic-bezier(.2,.6,.14,1)}
+  100%{opacity:1;transform:none}
+}
+
+/* Trace. A horizontal sweep at normal character height. The screen
+   stays stationary; only the light and the boundary of the text travel. */
+:root[data-scene=trace].page-turn{
+  --turn-time:.79s;--exit:crtOff;--entry:crtOn;--backdrop:#090909;
+  --deflect:90deg
+}
+:root[data-scene=trace][data-direction=back].page-turn{--deflect:270deg}
+:root[data-scene=trace].page-turn::view-transition-old(root),:root[data-scene=trace].page-turn::view-transition-new(root){
+  mask-size:250% 100%;mask-repeat:no-repeat
+}
+:root[data-scene=trace].page-turn::view-transition-old(root){mask-image:linear-gradient(var(--deflect),transparent 36%,#000 64%)}
+:root[data-scene=trace].page-turn::view-transition-new(root){mask-image:linear-gradient(var(--deflect),#000 36%,transparent 64%)}
+@keyframes crtOff{
+  0%{mask-position:calc(50% + 50% * var(--flow)) 0;opacity:1}
+  27%,100%{mask-position:calc(50% - 50% * var(--flow)) 0;opacity:0}
+}
+@keyframes crtOn{
+  0%,42%{mask-position:calc(50% + 50% * var(--flow)) 0;opacity:0}
+  53%{opacity:1}
+  96%,100%{mask-position:calc(50% - 50% * var(--flow)) 0;opacity:1}
+}
+:root.is-paused::view-transition-group(*),:root.is-paused::view-transition-old(*),:root.is-paused::view-transition-new(*){animation:none!important}
+
+/* The solid selection blocks collapse into a travelling baseline so the
+   intermediate labels never disappear behind a moving fill. */
+:root:is([data-scene=print],[data-scene=trace]).turn-in.tab-change .nav-current{
+  animation-name:runKey;transform-origin:center bottom
+}
+:root:is([data-scene=print],[data-scene=trace]).turn-in.tab-change .main-nav a[aria-current]{
+  animation:keyText .43s linear both
+}
+:root[data-scene=trace].turn-in.tab-change .main-nav a[aria-current]{animation-duration:.26s}
+@keyframes runKey{
+  0%{translate:var(--tab-start,0%) 0;scale:1 .105}
+  58%{translate:0 0;scale:1 .105}
+  100%{translate:0 0;scale:1 1}
+}
+@keyframes keyText{0%,66%{color:var(--ink)}75%{color:var(--paper)}}
+@media(prefers-reduced-motion:reduce){
+  :root.page-turn *{animation:none!important}
+}
+
+/* Reading is one step inside Notes. The chosen line becomes the article
+   title. Its geometry comes from the two actual typeset text runs. */
+.story-title{display:inline-block;vertical-align:top;max-width:100%;overflow-wrap:anywhere}
+:root.reading-turn .story-carry{view-transition-name:story}
+:root.reading-turn.page-turn{
+  --story-time:.46s;--story-ease:cubic-bezier(.34,.06,.14,1);--flow:1;
+  --story-old:leaveList;--story-new:openColumn
+}
+:root.reading-turn[data-direction=back]{--flow:-1}
+:root.reading-turn.page-turn .turn-rule{display:none}
+:root.reading-turn.page-turn::view-transition{background:var(--paper)}
+:root.reading-turn.page-turn::view-transition-group(story){
+  animation-duration:var(--story-time);animation-timing-function:var(--story-ease);z-index:3
+}
+:root.reading-turn.page-turn::view-transition-image-pair(story){isolation:isolate;overflow:visible}
+:root.reading-turn.page-turn::view-transition-old(story),
+:root.reading-turn.page-turn::view-transition-new(story){
+  width:100%;height:100%;object-fit:contain;object-position:left center;
+  mix-blend-mode:normal;animation:retireTitle var(--story-time) linear both
+}
+:root.reading-turn.page-turn::view-transition-new(story){animation-name:setTitle}
+:root.reading-turn.page-turn::view-transition-group(root){animation-duration:var(--story-time)}
+:root.reading-turn.page-turn[data-scene][data-direction]::view-transition-old(root){
+  z-index:0;box-shadow:none;animation:var(--story-old) var(--story-time) ease-out both
+}
+:root.reading-turn.page-turn[data-scene][data-direction]::view-transition-new(root){
+  z-index:1;animation:var(--story-new) var(--story-time) var(--story-ease) both
+}
+/* Change typefaces at peak velocity. Never superimpose different glyphs. */
+@keyframes retireTitle{0%,27%{opacity:1}36%{opacity:.8;animation-timing-function:step-end}37%,100%{opacity:0}}
+@keyframes setTitle{0%,36%{opacity:0;animation-timing-function:step-end}37%{opacity:.8}49%,100%{opacity:1}}
+@keyframes leaveList{
+  0%{opacity:1;transform:none}
+  38%,100%{opacity:0;transform:translateY(calc(-.91rem * var(--flow)))}
+}
+@keyframes openColumn{
+  0%,46%{opacity:0;transform:translateY(calc(1.42rem * var(--flow)))}
+  to{opacity:1;transform:none}
+}
+:root.reading-turn[data-scene=strata]{--story-new:exposeLines}
+@keyframes exposeLines{
+  0%,44%{opacity:0;clip-path:polygon(0 0,15% 0,0 100%,0 100%)}
+  to{opacity:1;clip-path:polygon(0 0,141% 0,100% 100%,0 100%)}
+}
+:root.reading-turn[data-scene=nocturne]{--story-time:.55s;--story-new:refocus}
+@keyframes refocus{
+  0%,46%{opacity:0;filter:blur(6px);transform:scale(.978)}
+  to{opacity:1;filter:none;transform:none}
+}
+:root.reading-turn[data-scene=print]{--story-time:.43s;--story-new:laySheet}
+@keyframes laySheet{
+  0%,49%{opacity:0;transform:translateY(calc(2.5rem * var(--flow))) rotate(-1.9deg)}
+  74%{opacity:1;transform:translateY(calc(-.24rem * var(--flow))) rotate(.28deg)}
+  to{opacity:1;transform:none}
+}
+:root.reading-turn[data-scene=trace]{--story-time:.35s;--story-new:readRows}
+@keyframes readRows{
+  0%,44%{opacity:0;clip-path:inset(0 0 87%);animation-timing-function:steps(17)}
+  66%{opacity:1;animation-timing-function:steps(17)}
+  to{opacity:1;clip-path:inset(0)}
+}
+
+/* Material responses stay within their own hit targets. */
+.terrain-modes button,.wave-modes button{position:relative}
+.press-mark{position:absolute;pointer-events:none;inset:0;z-index:3}
+.press-mark.contact{
+  background:linear-gradient(123deg,transparent 43%,#ffd54e88 44% 49%,#fbd14a 49% 51%,transparent 52%) 180% 0 / 235% 100% no-repeat
+}
+.press-mark.reflection{
+  width:2.22rem;height:2.22rem;inset:50% auto auto 50%;translate:-50% -50%;border-radius:50%;
+  background:conic-gradient(from 15deg,transparent 0deg,#7894ff 66deg,#f7ffff 111deg,transparent 117deg);
+  mask-image:radial-gradient(circle,transparent 0 61%,black 63% 69%,transparent 71%)
+}
+[data-scene=strata] .round:active{transform:none}
+[data-scene=strata] .terrain-modes button:active{color:#171713;background:var(--signal)}
+[data-scene=nocturne] .round:active{transform:none;color:#eaf4ff}
+[data-scene=nocturne] .swatch:active .sample{transform:rotate(-75deg)}
+[data-scene=trace] .round:active,[data-scene=print] .round:active{transform:none}
+[data-scene=strata]:not(.is-paused) :is(dialog[open]:not(.closing),.adjustments){animation:openPlate .34s var(--ease)}
+@keyframes openPlate{from{clip-path:polygon(-60% 0,0 0,-60% 100%,-60% 100%)}to{clip-path:polygon(-60% 0,160% 0,100% 100%,-60% 100%)}}
+[data-scene=nocturne]:not(.is-paused) :is(dialog[open]:not(.closing),.adjustments){animation:openLens .43s var(--ease)}
+@keyframes openLens{from{opacity:0;filter:blur(8px);transform:scale(.94)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  :root[data-scene] :is(.press-mark,dialog[open],.adjustments){animation:none!important}
+}
+
+/* The dot belongs to the live artwork until the old frame is captured.
+   A transparent surface carries just this mark across the two exposures. */
+.theme-flight{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
+  z-index:1000;isolation:isolate;view-transition-name:dot;fill:none;overflow:visible}
+.flight-trail{stroke-width:1.35;stroke-linecap:round;paint-order:stroke;filter:drop-shadow(0 0 2px #0006)}
+.flight-halo{stroke-width:1.1;stroke-dasharray:84 16}
+.flight-dot{filter:drop-shadow(0 1px 2px #03030865)}
+:root.dot-moving .index-plate .plate-point{opacity:0}
+:root.dot-moving.dot-seal .open-palette .seal{--orbit-dot:0}
+:root.dot-moving::view-transition{pointer-events:none}
+:root.dot-moving::view-transition-group(dot){z-index:8;animation:none;transform:none;inset:0}
+:root.dot-moving::view-transition-image-pair(dot){isolation:isolate}
+:root.dot-moving::view-transition-old(dot){opacity:0;animation:none}
+:root.dot-moving::view-transition-new(dot){mix-blend-mode:normal;animation:carryDot .735s linear both}
+:root.dot-moving[data-scene=nocturne]::view-transition-new(root){--ox:var(--flight-x);--oy:var(--flight-y)}
+:root.dot-moving[data-scene=trace]::view-transition-new(root){animation:beamIn .61s steps(38,end) both}
+@keyframes beamIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes carryDot{0%,100%{opacity:1}50%{opacity:.97}}

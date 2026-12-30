@@ -1,0 +1,25 @@
+Regional relief for the travel journal
+--------------------------------------
+The map is an original browser drawing from geographic data. No map service,
+tracking, geolocation request or account is needed at runtime.
+
+Height samples: Mapzen Terrain Tiles, from the Open Data Registry on AWS
+https://registry.opendata.aws/terrain-tiles/
+https://www.mapzen.com/rights/
+© Mapzen, OpenStreetMap, and others. Source elevation products include
+SRTM, GMTED2010, 3DEP, ETOPO1 and global bathymetry.
+https://s3.amazonaws.com/elevation-tiles-prod/geotiff/6/{x}/{y}.tif
+x from 48 through 53, y from 22 through 27, saved as z6-{x}-{y}.tif.
+Each GeoTIFF covers a single Web Mercator tile with 512 by 512 samples.
+
+Rivers and lake centerlines: Natural Earth, 1:50m, public domain
+https://www.naturalearthdata.com/
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_rivers_lake_centerlines.geojson
+Save as rivers.geojson beside the tiles to rebuild with tools/relief.py.
+
+City centres: GeoNames, CC BY 4.0
+https://www.geonames.org/1790630/xi-an.html
+https://www.geonames.org/1816670/beijing.html
+https://www.geonames.org/1785036/zhangye.html
+https://creativecommons.org/licenses/by/4.0/
+The points represent cities, not personal locations or tracks.

@@ -1,0 +1,199 @@
+/* Bilingual typography. The OFL subsets contain only CJK characters and
+   punctuation. Latin, maths and symbols keep their original faces. */
+@font-face{
+  font-family:PortalHei;
+  src:url("assets/fonts/portal-sans-sc.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+  unicode-range:U+2E80-303F,U+3100-312F,U+31C0-31EF,U+3400-9FFF,U+F900-FAFF,U+FE10-FE6F,U+FF01-FFEF,U+20000-323AF;
+}
+@font-face{
+  font-family:PortalSong;
+  src:url("assets/fonts/portal-serif-sc.woff2") format("woff2");
+  font-weight:200 900;font-style:normal;font-display:swap;
+  unicode-range:U+2E80-303F,U+3100-312F,U+31C0-31EF,U+3400-9FFF,U+F900-FAFF,U+FE10-FE6F,U+FF01-FFEF,U+20000-323AF;
+}
+:root[data-scene]{
+  --han:PortalHei,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --song:PortalSong,"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  --base:Tight,var(--han);
+  --code:Plex,PortalHei,"SFMono-Regular",Consolas,"Microsoft YaHei",monospace;
+  --reading:Tight,var(--han);
+  --book:Georgia,"Times New Roman",var(--song);
+  --impact:Poster,Impact,var(--han);
+  --zh-copy:var(--reading);
+  --zh-title:var(--base);
+  --zh-display:665;
+  --zh-weight:410;
+}
+:root[data-scene=trace]{--base:var(--code);--zh-display:610}
+:root[data-scene=print]{--zh-display:845;--zh-weight:495}
+:root[data-scene=nocturne]{--zh-title:var(--book);--zh-copy:var(--book);--zh-display:565;--zh-weight:470}
+:root[data-scene=strata]{--zh-display:745}
+:root[lang=zh-CN]{line-break:strict}
+:root[lang=zh-CN] :is(.records,.profile,.intro,.entry,.article,.palette,.rail,.search-line){
+  font-synthesis:none;
+}
+:root[lang=zh-CN][data-scene] :is(.section-bar h1,#identity,.entry strong,.records h2:where(:not(.research-kind)),.records h3,.palette-bar h2,.option strong,.article #read-title){
+  font-family:var(--zh-title);font-weight:var(--zh-display);
+  letter-spacing:.012em;line-height:1.3;
+}
+:root[data-scene][lang=zh-CN] .article #read-title{letter-spacing:.01em;line-height:1.4}
+:root[lang=zh-CN][data-scene=nocturne] :is(.section-bar h1,#identity,.entry strong){letter-spacing:.068em}
+:root[data-scene][lang=zh-CN] #identity span{letter-spacing:0}
+:root[lang=en][data-scene] #identity span{font-family:var(--zh-title);font-weight:520;letter-spacing:.12em}
+:root[lang=zh-CN][data-scene] :is(.greeting,.tagline,.site-header .main-nav a,.rail a,.filters button,.profile-links,.series,.tag){
+  letter-spacing:.045em;
+}
+:root[lang=zh-CN][data-scene] .intro .tagline{font-family:var(--zh-copy);font-weight:var(--zh-weight);line-height:1.68}
+:root[lang=zh-CN][data-scene] :is(.records p:not(.spec,.quote,.lead,.aside-note),.profile .bio,.entry .summary,.study-text li){
+  font-family:var(--zh-copy);font-weight:var(--zh-weight);letter-spacing:.024em;line-height:1.85;
+}
+:root[lang=zh-CN][data-scene] .records .lead{
+  font-family:var(--zh-title);font-weight:var(--zh-display);letter-spacing:.024em;line-height:1.5;white-space:pre-line;
+}
+:root[data-scene][lang=zh-CN] .records .interest .quote{
+  font-family:var(--book);font-weight:575;font-style:normal;letter-spacing:.032em;
+}
+:root[data-scene][lang=zh-CN] .article .prose[lang=zh-CN]{
+  font-family:var(--zh-copy);font-weight:var(--zh-weight);letter-spacing:.024em;line-height:1.97;
+}
+:root[lang=zh-CN] .article .prose :is(pre,code,.katex){letter-spacing:normal;line-break:auto;font-synthesis:initial}
+:root[lang=zh-CN] .article .prose :is(h2,h3,h4){font-family:var(--zh-title);font-weight:var(--zh-display);letter-spacing:.025em}
+@media(max-width:620px){
+  :root[lang=zh-CN][data-scene] .intro .tagline{line-height:1.58;letter-spacing:.016em}
+  :root[lang=zh-CN][data-scene] .records .lead{font-size:clamp(1.1rem,6.3vw,1.55rem);line-height:1.47}
+}
+
+/* Profile and the linked illustration share the same square composition. */
+.portrait-caption,.avatar-caption{
+  font:500 .84rem/1.45 var(--code);display:flex;align-items:center;gap:1.4em;justify-content:space-between;
+}
+.portrait-caption{
+  position:absolute;bottom:5.3%;left:5.3%;padding:.65em .9em;
+  background:#11131be8;color:#fafaf8;
+}
+[data-scene] .portrait .monogram{
+  top:6%;left:6%;width:12%;height:12%;position:absolute;color:#131519;
+}
+:is(.portrait-caption,.avatar-caption) .icon{width:1.16em;height:1.16em;flex-shrink:0}
+[data-scene=nocturne] .portrait-caption{left:50%;bottom:9%;translate:-50%;border-radius:3rem;white-space:nowrap;padding:.65em 1.4em}
+[data-scene=nocturne] .portrait .monogram{left:44%;top:9%;color:white;filter:drop-shadow(0 1px 5px #060619)}
+[data-scene=print] .portrait-caption{background:var(--ink);color:var(--stock);font-family:var(--reading);font-weight:640}
+[data-scene=strata] .portrait-caption{background:var(--signal);color:var(--ink)}
+:root[data-scene] .pages #about .portrait{aspect-ratio:1;background-image:none}
+:root[data-scene] .pages #about .portrait:focus-visible{outline-offset:-5px;outline:3px solid white;box-shadow:inset 0 0 0 6px #16161d}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  :root:not(.is-paused) :is(.portrait-caption,.avatar-caption) .icon{transition:transform .36s var(--ease)}
+  :root:not(.is-paused) .portrait:is(:hover,:focus-visible) .icon{transform:translateX(.26rem)}
+  :root:not(.is-paused) .avatar-original:is(:hover,:focus-visible) .icon{transform:translate(.1rem,-.12rem) rotate(-45deg)}
+}
+
+/* A plate with a personal note, followed by a concert programme. */
+:root[data-page=interests] .records :is(.off-campus,.ark-story,.classical,.composition){scroll-margin-top:.15rem}
+/* A deep link to the story includes the Off campus heading above it. */
+:root[data-page=interests] .records #arknights{scroll-margin-top:3.55rem}
+.off-campus{margin-block-start:clamp(3rem,7vw,7rem);--gutter:clamp(2rem,5vw,5.25rem);--hairline:1px}
+.records .off-campus .hobby-title{font-size:clamp(1.16rem,1.62vw,1.6rem);margin:0 0 1.04rem}
+.ark-story,.classical{
+  display:grid;border-top:var(--hairline) solid var(--ink);gap:var(--gutter);
+  padding-block:clamp(2rem,4vw,4.1rem) clamp(2.7rem,5vw,5rem);
+  align-items:start;overflow-wrap:anywhere;
+}
+.ark-story{grid-template-columns:minmax(0,.91fr) minmax(0,1.15fr)}
+.ark-figure{margin:0;position:sticky;top:calc(var(--scroll-pad) + 1rem)}
+.avatar-original{display:block}
+.avatar-original[aria-haspopup] img{cursor:zoom-in}
+:root[data-page=interests] dialog.lightbox{
+  --square:min(94vw - 2px,90dvh - 4.5rem);
+  width:calc(var(--square) + 2px);height:fit-content;
+}
+:root[data-page=interests] .lightbox .photo-view{
+  flex:none;width:100%;height:var(--square);padding:0;
+}
+:root[data-page=interests] .lightbox .photo-view:not(.natural) img{width:100%;height:100%}
+:root[data-page=interests] .lightbar>span{font:italic 1.55rem/1.2 Instrument,serif;color:var(--hot);white-space:normal}
+:root[data-page=interests][lang=zh-CN] .lightbar>span{font:565 1.16rem/1.4 var(--song);letter-spacing:.06em}
+:root[data-page=interests] .lightbox .photo-view.natural{overscroll-behavior:contain}
+.avatar-original img{display:block;width:100%;height:auto;aspect-ratio:1}
+.avatar-caption{padding:.78rem 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.avatar-original:is(:hover,:focus-visible) .avatar-caption{color:var(--hot);border-color:var(--hot)}
+.records .off-campus h3{font-size:clamp(1.68rem,2.6vw,2.72rem);line-height:1.23;letter-spacing:-.03em;text-wrap:balance}
+.off-campus h3+p{margin-top:1.23rem}
+.ark-prose p+p{margin-top:1.2em}
+.ark-quote{
+  color:var(--hot);font:italic clamp(1.95rem,3.34vw,3.65rem)/1.28 Instrument,Georgia,serif;
+  margin:.64em 0 .68em -.13em;letter-spacing:.007em;text-wrap:balance;
+}
+:root[lang=zh-CN] .ark-quote{
+  font:565 clamp(1.96rem,3.09vw,3.25rem)/1.45 var(--song);
+  margin:.62em 0 .62em -.48em;letter-spacing:.07em;
+}
+.classical{grid-template-columns:minmax(0,.82fr) minmax(0,2fr);padding-bottom:0}
+.programme{margin:0;padding:0;list-style:none;min-width:0}
+.composition{
+  display:grid;grid-template-columns:2.1rem 1fr max-content;align-items:baseline;
+  gap:.55rem 1.32rem;padding-block:1.65rem;border-bottom:1px solid var(--rule);
+}
+.composition:first-child{padding-top:0}
+.composer,.instrument,.track-no,.opus{display:block}
+.track-no,.instrument{font:480 .84rem/1.55 var(--code);letter-spacing:0}
+.track-no{color:var(--hot);font-variant-numeric:tabular-nums}
+.instrument{color:var(--muted);text-align:right;align-self:end;font-size:clamp(.72rem,.88vw,.84rem)}
+.opus{color:var(--text);margin-bottom:.33rem}
+.composer{font-size:1rem;font-weight:500;line-height:1.55;color:var(--muted);letter-spacing:.008em}
+.composition cite{
+  display:block;font:italic clamp(1.74rem,2.3vw,2.68rem)/1.17 Instrument,Georgia,serif;
+  letter-spacing:0;text-wrap:balance;margin-top:.38rem;
+}
+:root[lang=zh-CN] .composition cite{font:545 clamp(1.28rem,1.6vw,1.72rem)/1.55 var(--book);letter-spacing:.032em}
+:root[lang=zh-CN] :is(.instrument,.composer,.avatar-caption){letter-spacing:.05em}
+.composition:is(:target,[data-spot]){border-color:var(--hot)}
+.composition:is(:target,[data-spot]) cite{color:var(--hot);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em}
+[data-scene=trace] .avatar-original img{outline:1px solid var(--ink);outline-offset:-1px}
+[data-scene=trace] .hobby-title::before{content:"/";color:var(--hot);margin-right:.27em;font-weight:500}
+[data-scene=trace] .ark-quote{border-left:2px solid currentColor;padding-left:.5em;margin-left:0}
+:root[data-scene=trace][lang=zh-CN] .ark-quote{margin-left:0;padding-left:.16em}
+:root[data-scene=trace][lang=en] .off-campus p{font-family:var(--reading);font-size:1.08em;line-height:1.71}
+[data-scene=trace] .composition .track-no::after{content:"."}
+[data-scene=strata] .ark-quote{
+  width:fit-content;max-width:100%;box-shadow:inset 0 -.34em var(--signal);
+}
+[data-scene=strata] .avatar-caption .icon{background:var(--signal)}
+[data-scene=strata] .composition:is(:target,[data-spot]) .track-no{background-color:var(--signal)}
+[data-scene=print] .off-campus{--hairline:3px}
+[data-scene=print] .avatar-original img{outline:3px solid var(--ink);outline-offset:-3px}
+[data-scene=print] .composition{border-bottom:1px solid var(--ink)}
+[data-scene=print] .track-no{font:400 1.63rem/1.12 var(--impact)}
+:root[data-scene=print][lang=en] .off-campus h3{font:400 clamp(2.14rem,3.62vw,3.76rem)/1.12 var(--impact);text-transform:uppercase;letter-spacing:0}
+:root[data-scene=print][lang=zh-CN] .ark-quote{font-weight:770}
+:root[data-scene=nocturne][lang=en] .off-campus h3{font:italic clamp(2.45rem,4.1vw,4.1rem)/1.07 Instrument,serif;letter-spacing:-.008em}
+[data-scene=nocturne] .avatar-original img{border-radius:50% 50% 0 0 / 7% 7% 0 0}
+[data-scene=nocturne] .ark-quote{text-align:center}
+@media(max-width:1024px){
+  .classical{grid-template-columns:minmax(0,.72fr) minmax(0,1.42fr)}
+  .composition{grid-template-columns:1.65rem 1fr;column-gap:.84rem}
+  .composition .instrument{grid-column:2;text-align:left;display:flex;gap:1.32em;flex-wrap:wrap;font-size:.79rem}
+  .opus{margin-bottom:0}
+  .ark-story{grid-template-columns:minmax(0,.84fr) minmax(0,1.18fr)}
+}
+@media(max-width:760px){
+  .off-campus{--gutter:1.45rem}
+  .ark-story,.classical{grid-template-columns:minmax(0,1fr);padding-top:1.56rem}
+  .ark-figure{position:static;width:min(100%,26rem);justify-self:center}
+  .ark-prose{display:contents}
+  .ark-prose h3{grid-row:1}
+  .off-campus .ark-prose p,.off-campus .ark-quote{margin-block:0}
+  :root[lang=zh-CN] .ark-prose .ark-quote{margin-block:0}
+  .listening-intro p{margin-top:.86rem}
+  .programme{border-top:1px solid var(--rule)}
+  .composition,.composition:first-child{padding-block:1.18rem}
+}
+@media(max-height:650px){.ark-figure{position:static}}
+@media(max-width:420px){
+  .composition{column-gap:.55rem}
+  .composition cite{font-size:1.68rem}
+  :root[lang=zh-CN] .composition cite{font-size:clamp(1.085rem,4.85vw,1.26rem)}
+  .composition .instrument{gap:.28em 1.2em}
+  .off-campus{--gutter:1.28rem}
+  .avatar-caption{padding:.56rem 0}
+}

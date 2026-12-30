@@ -1,14 +1,44 @@
----
-layout: empty
----
 [
-  {% for post in site.posts %}
-    {
-      "title"    : "{{ post.title | escape }}",
-      "category" : "{{ post.categories }}",
-      "tags"     : "{{ post.tags | array_to_sentence_string }}",
-      "url"      : "{{ site.baseurl }}{{ post.url }}",
-      "date"     : "{{ post.date | date_to_string}}"
-    } {% unless forloop.last %},{% endunless %}
-  {% endfor %}
+  {
+    "title": "Scripst：A versatile scripting template for Typst typesetting.",
+    "category": "Markup",
+    "tags": "typst, scripst",
+    "url": "/read-scripst.html",
+    "date": "2025-03-03"
+  },
+  {
+    "title": "typst：Hello world",
+    "category": "Markup",
+    "tags": "typst, LaTex",
+    "url": "/read-typst.html",
+    "date": "2024-03-12"
+  },
+  {
+    "title": "双向平方试探中的二次剩余：模4余3的素数",
+    "category": "Mathamatics, DSA",
+    "tags": "Linear Algebra, DSA, Number Theory",
+    "url": "/read-probing.html",
+    "date": "2023-12-29"
+  },
+  {
+    "title": "QR分解回顾",
+    "category": "Mathamatics",
+    "tags": "Linear Algebra, Numerical Analysis",
+    "url": "/read-qr.html",
+    "date": "2023-10-25"
+  },
+  {
+    "title": "更舒适地使用LaTeX",
+    "category": "Markup",
+    "tags": "LaTex",
+    "url": "/read-latex.html",
+    "date": "2023-10-21"
+  },
+  {
+    "title": "Hello World!",
+    "category": "Helloworld!",
+    "tags": "helloworld",
+    "url": "/read-hello.html",
+    "date": "2023-10-06"
+  }
 ]

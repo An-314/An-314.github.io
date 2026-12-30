@@ -1,0 +1,33 @@
+Research page marks
+===================
+
+These local copies identify the named experiments and institutions in the
+author’s biography. They do not imply institutional endorsement. No mark is
+part of the site’s personal logo. Check the applicable brand rules and obtain
+any needed permission before using these files on a public site.
+
+CERN (cern.svg)
+  https://commons.wikimedia.org/wiki/File:CERN_logo_outline.svg
+  https://upload.wikimedia.org/wikipedia/commons/3/36/CERN_logo_outline.svg
+  https://design-guidelines.web.cern.ch/guidelines/logo
+
+LHCb (lhcb.svg)
+  https://commons.wikimedia.org/wiki/File:Lhcb-logo-new.svg
+  https://upload.wikimedia.org/wikipedia/commons/3/37/Lhcb-logo-new.svg
+
+Tsinghua University (thu.svg)
+  https://commons.wikimedia.org/wiki/File:Tsinghua_University_Logo.svg
+  https://upload.wikimedia.org/wikipedia/commons/e/ec/Tsinghua_University_Logo.svg
+
+Institute of High Energy Physics, Chinese Academy of Sciences (ihep.png)
+  https://english.ihep.cas.cn/images/pagelogo.jpg
+  The website serves a PNG at this URL. The local extension matches the data.
+
+Jinping Neutrino Experiment (jinping.png)
+  https://jinping.hep.tsinghua.edu.cn/img/Jinpinglogo.png
+  White artwork shown on a dark background for contrast.
+
+Jiangmen Underground Neutrino Observatory (juno.jpg)
+  https://juno.ihep.cas.cn/PPjuno/202612/t20261218_1249757.html
+  https://juno.ihep.cas.cn/PPjuno/202612/W020261218794398728826.jpg
+  Original image from the collaboration’s logo announcement, 26 January 2015.
