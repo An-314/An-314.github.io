@@ -8,7 +8,8 @@ window.portalLibrary={
   friends: [
     ["Axell","https://hs-blog.axell.top/"],
     ["LiuYiFan","https://liuyifan22.github.io/"],
-    ["Haoming Xia","https://haomingxia.com/"]
+    ["Haoming Xia","https://haomingxia.com/"],
+    ["Abel Zheng","https://personal.zhengk22.cn/"]
   ],
   courses: [
     {"term":"2026-2","en":"Statistics and Data Analysis","zh":"统计与数据分析","teacher":"王喆","href":"https://github.com/An-314/Notes-of-Statistics-Data-Analysis","id":"statistics-data"},
