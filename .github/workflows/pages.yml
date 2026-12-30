@@ -25,7 +25,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir _site
-          git archive --format=tar HEAD -- '*.html' '*.css' '*.xml' search.json scripts assets .nojekyll | tar -xf - -C _site
+          # /scripst/ is the separate project's documentation on github.io.
+          # Keep the local redirect only in the downloadable site.
+          git archive --format=tar HEAD -- '*.html' '*.css' '*.xml' search.json scripts assets .nojekyll ':(exclude)scripst/index.html' | tar -xf - -C _site
+          test ! -e _site/scripst/index.html
+          test -s _site/read-scripst.html
           for file in index.html research.html notes.html about.html work.html footprints.html portal.html search.json feed.xml sitemap.xml scripts/collections.js; do
             test -s "_site/$file"
           done

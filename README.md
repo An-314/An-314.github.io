@@ -8,7 +8,7 @@ This repository contains my English and Chinese personal website. Open `index.ht
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit [localhost](http://127.0.0.1:8000/). The site is static. Article pages, search data, the RSS feed and the sitemap are included. Older blog links still work.
+Visit [localhost](http://127.0.0.1:8000/). The site is static. Article pages, search data, the RSS feed and the sitemap are included. The old blog addresses redirect to their corresponding articles where available. The [Scripst article](https://an-314.github.io/read-scripst.html) and [Scripst documentation](https://an-314.github.io/scripst/) have separate addresses.
 
 ## Publishing
 

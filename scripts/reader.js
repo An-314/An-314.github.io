@@ -207,13 +207,13 @@ window.mountReader=({locale,content,t,local,el,symbol,$,$$,localLink,headline,si
       contents.append(a);
     }
     const extras=el('div','article-share');
-    // A file or preview address cannot be shared. Use the established public
-    // permalink and never pass the local path or query string to another site.
-    const target='https://an-314.github.io/'+encodeURIComponent(post.legacy)+'/';
-    const copy=el('button','',lang('Copy permalink','复制原链接'));
+    // Share only the canonical article. Some old paths, such as /scripst/,
+    // belong to independent project sites on GitHub Pages.
+    const target=new URL(post.file,'https://an-314.github.io/').href;
+    const copy=el('button','',lang('Copy permalink','复制文章链接'));
     copy.type='button';
     copy.addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(target);copy.textContent=t('copied');setTimeout(()=>{copy.textContent=lang('Copy permalink','复制原链接');},1600);}
+      try{await navigator.clipboard.writeText(target);copy.textContent=t('copied');setTimeout(()=>{copy.textContent=lang('Copy permalink','复制文章链接');},1600);}
       catch{
         const field=el('input');field.readOnly=true;field.value=target;field.setAttribute('aria-label',lang('Permalink','文章链接'));
         copy.replaceWith(field);field.focus();field.select();
