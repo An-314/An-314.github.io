@@ -523,6 +523,7 @@
       intro.append(el('p','lead',overview.lead),el('p','',overview.text));
       area.append(intro);
       const timeline=el('div','timeline');
+      const references={current:'zhu',neutrinos:'xu',waveforms:'fsmp'};
       const entry=(id,sub=false)=>{
         const i=data.timeline.findIndex(item=>item.id===id);
         const item=data.timeline[i],copy=local(item);
@@ -548,7 +549,7 @@
         label.append(date);
         const body=el('div','study-text');
         if(!overview)body.append(el(sub?'h3':'h2','',copy.title),el('p','spec',item.stack));
-        body.append(paragraph(copy.summary,overview?'xu':id==='waveforms'?'fsmp':null));
+        body.append(paragraph(copy.summary,references[id]));
         if(copy.detail)body.append(el('p','',copy.detail));
         if(id==='thesis')body.append(documents());
         row.append(label,body);

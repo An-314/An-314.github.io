@@ -7,7 +7,7 @@ window.portalLibrary={
   ],
   friends: [
     ["Axell","https://hs-blog.axell.top/"],
-    ["LiuYiFan","https://liuyifan22.github.io/"],
+    ["Yifan Liu","https://liuyifan22.github.io/"],
     ["Haoming Xia","https://haomingxia.com/"],
     ["Abel Zheng","https://personal.zhengk22.cn/"]
   ],
@@ -38,7 +38,7 @@ window.portalLibrary={
     {"icon":"ratchet","en":{"title":"Ratchet","summary":"Chapter-aware numbering and cross-references for figures, tables, code, equations and custom figures in Typst."},"zh":{"title":"Ratchet","summary":"按章节重置图、表、代码、公式及自定义 figure 的编号，支持跨章引用与格式配置。收录于 Typst Universe。"},"stack":"Typst · 2025","href":"https://github.com/An-314/ratchet"}
   ],
   timeline: [
-    {"date":"2026.09 →","stack":"SMOG2 · PbNe / PbAr","en":{"title":"Collective flow at LHCb","summary":"At LHCb, I study collective flow and its fluctuations in lead–neon and lead–argon collisions. I want to understand how nuclear structure shapes the initial state of a collision and how the hydrodynamic evolution of the quark–gluon plasma (QGP) translates that initial geometry into the flow we observe."},"zh":{"title":"LHCb 的集体流研究","summary":"我在 LHCb 研究铅氖和铅氩碰撞中的集体流及其涨落。我想了解原子核结构如何影响碰撞初态，以及夸克–胶子等离子体（QGP）如何在流体力学演化中将初态的几何特征转化为我们观测到的集体流。"},"id":"current"},
+    {"date":"2026.09 →","stack":"SMOG2 · PbNe / PbAr","en":{"title":"Collective flow at LHCb","summary":"Under the supervision of Prof. Xianglei Zhu, I study collective flow and its fluctuations in lead–neon and lead–argon collisions at LHCb. I want to understand how nuclear structure shapes the initial state of a collision and how the hydrodynamic evolution of the quark–gluon plasma (QGP) translates that initial geometry into the flow we observe."},"zh":{"title":"LHCb 的集体流研究","summary":"在朱相雷教授的指导下，我在 LHCb 研究铅氖和铅氩碰撞中的集体流及其涨落。我想了解原子核结构如何影响碰撞初态，以及夸克–胶子等离子体（QGP）如何在流体力学演化中将初态的几何特征转化为我们观测到的集体流。"},"id":"current"},
     {"date":"2026.06","stack":"LHCb Run 3 · O+O / Ne+Ne","en":{"title":"Collective flow in light-ion collisions at LHCb","summary":"For my undergraduate thesis, I compared elliptic and triangular flow in oxygen–oxygen and neon–neon collisions at 5.36 TeV per nucleon pair. How much of the initial nuclear geometry survives in the directions of the outgoing particles?","detail":"I used Q-vectors and two- and four-particle cumulants to study how the measurements changed with the event selection and the pseudorapidity gap between subevents."},"zh":{"title":"LHCb 实验轻核碰撞中的集体流测量","summary":"在每核子对质心能量 5.36 TeV 的氧氧和氖氖碰撞中，我比较了椭圆流 v₂、三角流 v₃ 及两种体系的流系数比值，研究末态粒子的运动如何反映原子核的初态几何。","detail":"我用 Q 矢量、二粒子和四粒子累积量以及子事件方法，检验事例选择与赝快度间隔对测量的影响。"},"id":"thesis"},
     {"date":"2025.08","stack":"IHEP, CAS · JUNO","en":{"title":"Internship at the Institute of High Energy Physics","summary":"At the Chinese Academy of Sciences, I worked on JUNO data processing and analysis. I also debugged and optimised the analysis code."},"zh":{"title":"中国科学院高能物理研究所实习","summary":"我参与了江门中微子实验（JUNO）的数据处理与分析，调试并优化了分析代码。"},"id":"internship"},
     {"date":"2024.12 – 2025.06","stack":"Monte Carlo · Kalman · SMC","en":{"title":"Tracing gamma rays in liquid scintillator","summary":"I simulated multiple scattering and the arrival times of light at photomultiplier tubes, then explored Kalman and particle filters for reconstructing a photon’s path. I assessed position and energy resolution, numerical stability and the feasibility of real-time reconstruction."},"zh":{"title":"液闪探测器中的 γ 光子轨迹重建","summary":"模拟 γ 光子在液闪介质中的多次散射以及光电倍增管接收到信号的时序，探索用 Kalman 滤波和粒子滤波重建光子的轨迹，评估定位精度、能量分辨率、数值稳定性与实时重建的可行性。"},"id":"gamma"},
