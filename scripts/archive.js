@@ -255,13 +255,26 @@
     // All three lines are real text from the first layout pass. Only the ink
     // moves, so the WebGL artwork can reserve its final space immediately.
     const signature=page==='home'&&$('#tagline');
+    const destinations=[['research','research'],['work','works'],['interests','interests']];
+    function previewRole(line){
+      $('.main-nav [data-preview]')?.removeAttribute('data-preview');
+      if(!line)return;
+      const tab=window.portalTurns.parent(line.dataset.role);
+      $('.main-nav [data-t="'+(tab==='work'?'works':tab)+'"]')?.setAttribute('data-preview','');
+    }
     function introduce(change=false){
+      previewRole(null);
       const lines=local(content).tagline;
       const nodes=lines.map((copy,i)=>{
-        const line=el('span','phrase');
+        const [route,label]=destinations[i];
+        const line=localLink(el('a','phrase'),route+'.html');
+        line.dataset.role=route;
+        line.setAttribute('aria-label',copy+' '+t(label));
         const ink=el('span','phrase-ink',copy);
+        const cue=symbol('arrow');
+        cue.classList.add('role-cue');
         line.style.setProperty('--glyphs',Array.from(copy).length);
-        line.append(ink);
+        line.append(ink,cue);
         if(!locale.isZh&&i<lines.length-1)line.append(' ');
         return line;
       });
@@ -270,6 +283,19 @@
       else signature.dataset.enter=change?'theme':'page';
     }
     if(signature){
+      // Preview the parent tab without moving aria-current away from Home.
+      const highlight=e=>previewRole(e.target.closest('.phrase'));
+      signature.addEventListener('pointerover',highlight,{signal});
+      signature.addEventListener('pointerleave',()=>previewRole(signature.querySelector(':focus-visible')),{signal});
+      signature.addEventListener('focusin',e=>{
+        if(e.target.matches(':focus-visible'))signature.removeAttribute('data-enter');
+        highlight(e);
+      },{signal});
+      signature.addEventListener('focusout',()=>previewRole(null),{signal});
+      signal.addEventListener('abort',()=>previewRole(null),{once:true});
+      signature.addEventListener('animationstart',event=>{
+        if(event.target.matches('.phrase-ink'))event.target.parentElement.setAttribute('data-revealed','');
+      },{signal});
       // Start only after the first frame has reached the compositor. A
       // slow terrain download must never prevent the poster from speaking.
       if(document.readyState!=='complete'&&window.portalTurns.canAnimate()){

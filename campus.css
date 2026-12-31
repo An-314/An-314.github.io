@@ -265,6 +265,43 @@
 #tagline .phrase:nth-child(2){--wait:calc(var(--prelude) + var(--second))}
 #tagline .phrase:last-child{--wait:calc(var(--prelude) + var(--third))}
 #tagline .phrase-ink{display:block}
+/* The text keeps its original measure. The arrow sits in the margin, off
+   the typing path, so the final line never wraps just to fit an icon. */
+#tagline a.phrase{pointer-events:auto;touch-action:manipulation;outline-offset:2px}
+#tagline .role-cue{
+  position:absolute;left:calc(100% + .32em);top:50%;margin-top:-.38em;
+  width:.76em;height:.76em;stroke-width:2;opacity:.58;pointer-events:auto;
+}
+#tagline .phrase:is(:hover,:focus-visible) .role-cue{opacity:1;translate:.22em 0}
+#tagline .phrase:is(:hover,:focus-visible) .phrase-ink{text-decoration:underline;text-underline-offset:.16em}
+[data-scene=trace] #tagline .role-cue{color:var(--red);opacity:1;stroke-width:2.5}
+[data-scene=trace] #tagline .phrase:is(:hover,:focus-visible) .phrase-ink{text-decoration-color:var(--red)}
+[data-scene=trace] #site-header .main-nav [data-preview]{background:var(--nav-contact);color:white}
+[data-scene=strata] #tagline .phrase:is(:hover,:focus-visible) .phrase-ink,
+[data-scene=strata] #site-header .main-nav [data-preview]{
+  text-decoration:underline .38em var(--signal);text-decoration-skip-ink:none;text-underline-offset:-.21em;
+}
+[data-scene=print] #tagline .role-cue{opacity:.85;stroke-width:3}
+[data-scene=print] #tagline .phrase:is(:hover,:focus-visible) .phrase-ink,
+[data-scene=print] #site-header .main-nav [data-preview]{background:var(--ink);color:var(--paper);text-decoration:none}
+[data-scene=nocturne] #tagline .phrase:is(:hover,:focus-visible),
+[data-scene=nocturne] #site-header .main-nav [data-preview]{color:#fff;text-shadow:0 0 .4em #bfcaff,0 0 1em #647dff}
+[data-scene=nocturne] #site-header .main-nav [data-preview]{text-decoration:underline 1px var(--accent);text-underline-offset:.29em}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.is-paused) #tagline .role-cue{transition:translate .25s var(--ease),opacity .2s}
+  :root:not(.is-paused) #tagline[data-enter] .phrase:not([data-revealed]),
+  :root:not(.is-paused) #tagline[data-enter] .phrase:not([data-revealed]) .role-cue{pointer-events:none}
+  :root:not(.is-paused) #tagline[data-enter] .phrase .role-cue{
+    animation:cueIn .16s ease-out calc(var(--wait) + var(--phrase-time) - .16s) backwards;
+  }
+  :root #tagline[data-enter][data-wait] .phrase .role-cue,
+  :root.page-turn.turn-in #tagline[data-enter] .phrase .role-cue{animation-play-state:paused}
+}
+@keyframes cueIn{from{opacity:0;translate:-.28em 0}}
+@media(max-width:540px){
+  #tagline a.phrase{min-height:1.55rem;display:flex;align-items:center}
+  #tagline .role-cue{width:.66em;height:.66em;left:calc(100% + .2em);margin-top:-.33em}
+}
 :root[lang=zh-CN] .intro #tagline .phrase{letter-spacing:.012em}
 :root[lang=zh-CN] .intro #tagline{max-width:min(39vw,31rem)}
 @media(min-width:1061px) and (min-aspect-ratio:103/100){

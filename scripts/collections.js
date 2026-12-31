@@ -13,6 +13,75 @@
   const groupField=via=>via==='series'?'groups':'tags';
   const groupList=(posts,via,label)=>posts.filter(p=>p[groupField(via)]?.includes(label)).reverse();
   window.portalTopics={slug,topicName,groupList};
+  // The plots share a fixed transverse frame. Only the density profile and
+  // the polar yield rotate. All paths use local coordinates, not data files.
+  const polar=(r,a)=>(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2);
+  function flowDial(shape){
+    let scale='',ticks='',profile='';
+    for(let i=0;i<120;i++){
+      const a=i*Math.PI/60;
+      ticks+='M'+polar(i%10===0?99:i%5===0?103:106,a)+'L'+polar(109,a);
+    }
+    for(let i=-4;i<=4;i++){
+      const x=i*21, y=Math.sqrt(104*104-x*x).toFixed(1);
+      scale+='M'+x+' -'+y+'V'+y+'M-'+y+' '+x+'H'+y;
+    }
+    if(shape){
+      // A fixed low-discrepancy Gaussian sample keeps the texture continuous
+      // while the two principal widths change. The rings are isodensity lines.
+      let cloud='';
+      for(let i=0;i<1500;i++){
+        const r=27*Math.sqrt(-2*Math.log(1-.989*(i+.5)/1500));
+        cloud+='M'+polar(r,i*2.39996323)+'h.02';
+      }
+      let contours='';
+      for(let i=1;i<=16;i++)contours+='<circle r="'+i*4.5+'"/>';
+      profile='<g class="flow-density">'+
+        '<circle class="flow-field" r="72" fill="url(#density-ink)"/>'+
+        '<path class="flow-cloud" d="'+cloud+'"/><g class="flow-contours">'+contours+'</g>'+
+        '<circle class="flow-edge" r="72"/></g>'+
+        '<g class="flow-push"><path d="M-92 0h184M-84 -4l-8 4 8 4M84 -4l8 4-8 4"/></g>';
+    }else{
+      profile='<path class="flow-yield" fill="url(#yield-ink)"/><path class="flow-rays"/>'+
+        '<circle class="flow-uniform" r="72"/><path class="flow-edge"/>'+
+        '<path class="flow-axis"/>';
+    }
+    const id=shape?'density-ink':'yield-ink';
+    return '<svg class="flow-dial" viewBox="-116 -116 232 232" fill="none" aria-hidden="true" focusable="false">'+
+      '<defs><radialGradient id="'+id+'" r="50%"><stop class="flow-inner"/>'+
+      '<stop class="flow-outer" offset="1"/></radialGradient></defs>'+
+      '<path class="flow-grid" d="'+scale+'"/><circle class="flow-rim" r="109"/>'+
+      '<path class="flow-ticks" d="'+ticks+'"/><path class="flow-cross" d="M-111 0H111M0 -111V111"/>'+
+      '<g class="flow-plane">'+profile+
+        '<circle class="flow-origin" r="2.1"/><g class="flow-handle">'+
+        '<circle class="flow-halo" r="8"/><circle class="flow-bead" r="4.8"/>'+
+        '<circle class="flow-grip" r="17" fill="transparent"/></g></g></svg>';
+  }
+  function plotFlow(graph,epsilon,v){
+    const set=(selector,name,value)=>graph.querySelector(selector).setAttribute(name,value);
+    // For a centred Gaussian, (σy² − σx²)/(σy² + σx²) = ε₂ in its principal frame.
+    const x=Math.sqrt(1-epsilon),y=Math.sqrt(1+epsilon);
+    set('.flow-density','transform','scale('+x+' '+y+')');
+    set('.flow-shape .flow-handle','transform','translate('+(72*x)+' 0)');
+    set('.flow-push','opacity',Math.min(1,epsilon*6));
+    const peak=72*(1+2*v);
+    set('.flow-angle .flow-handle','transform','translate('+peak+' 0)');
+    set('.flow-axis','d',v?'M-'+peak+' 0H'+peak:'');
+    // The polar radius (not the area) represents the normalized particle
+    // yield. Sample azimuth uniformly to keep the spokes equally spaced.
+    let outline='',rays='';
+    for(let i=0;i<240;i++){
+      const a=i*Math.PI/120;
+      const r=72*(1+2*v*Math.cos(2*a));
+      const end=polar(r,a);
+      outline+=(i?'L':'M')+end;
+      if(i%2===0)rays+='M'+polar(r*.22,a)+'L'+end;
+    }
+    set('.flow-yield','d',outline+'Z');
+    set('.flow-rays','d',rays);
+    set('.flow-angle .flow-edge','d',outline+'Z');
+  }
+
   // Each mark is a single small line drawing. The cut in the arc follows the
   // same orientation as the signature in the header.
   const marks={
@@ -513,6 +582,129 @@
       }
       return box;
     }
+    // Keep the reader's experiment intact when translating the page.
+    const initialFlow={epsilon:.40,angle:20,flipped:false};
+    const flow={...initialFlow,expanded:false};
+    let dialTop;
+    if(page==='research')document.addEventListener('beforelanguagechange',()=>{
+      const box=$('.flow-graph')?.getBoundingClientRect();
+      const middle=(innerHeight+$('.site-header').getBoundingClientRect().bottom)/2;
+      if(box&&box.top<middle&&box.bottom>middle)dialTop=box.top;
+    },{signal});
+    function ellipticFlow(){
+      const figure=el('figure','flow-figure');
+      figure.id='elliptic-flow';
+      figure.setAttribute('aria-labelledby','flow-title');
+      const caption=el('figcaption','flow-head');
+      const title=el('h3','',choose('Elliptic flow','椭圆流'));
+      title.id='flow-title';
+      const reset=el('button','flow-reset',choose('Reset','复位'));
+      reset.type='button';
+      reset.prepend(symbol('restore'));
+      caption.append(title,reset,el('span','flow-model',choose('Model · Drag a dot to rotate','简化模型 · 拖动圆点旋转')));
+      const controls=el('div','flow-controls');
+      function control(key,name,max,step){
+        const row=el('div','flow-control');
+        const input=el('input');
+        input.type='range';input.id='flow-'+key;input.min='0';input.max=max;input.step=step;
+        const label=el('label','',name);
+        label.htmlFor=input.id;
+        const value=el('span','flow-value');
+        value.setAttribute('aria-hidden','true');
+        row.append(label,value,input);
+        controls.append(row);
+        input.addEventListener('input',()=>{
+          flow[key]=input.valueAsNumber;
+          update();
+        });
+        return {input,value};
+      }
+      const eccentricity=control('epsilon',choose('Eccentricity ε₂','初态偏心率 ε₂'),.6,.01);
+      const orientation=control('angle',choose('Axis angle Ψ₂','短轴方向 Ψ₂'),180,1);
+      const graph=el('div','flow-graph');
+      const shape=el('div','flow-shape'),angle=el('div','flow-angle');
+      shape.innerHTML=flowDial(true);
+      angle.innerHTML=flowDial(false);
+      const start=el('span','flow-key',choose('Initial shape','初态几何'));
+      const end=el('span','flow-key',choose('Emission angles','粒子出射方向'));
+      const eps=el('span','flow-readout'),v2=el('span','flow-readout');
+      shape.append(start,eps);angle.append(end,v2);
+      graph.append(shape,symbol('arrow'),angle);
+      const reason=el('div','flow-explanation');
+      const result=el('output','flow-result');
+      result.setAttribute('for','flow-epsilon flow-angle');
+      const more=el('details','flow-details');
+      more.open=flow.expanded;
+      more.addEventListener('toggle',()=>{if(more.isConnected)flow.expanded=more.open;});
+      more.append(el('summary','',choose('How to read the plots','如何读图')));
+      more.append(el('div','',choose(
+        'Look along the beam. The left plot shows a Gaussian density in the transverse plane. Its widths along the short and long axes are σ₁ and σ₂. Rotating the axes by 180° gives the same shape. On the right, the radius gives the particle yield at each angle relative to the dashed circle, which shows uniform emission.',
+        '沿束流方向看，左图是横平面上呈高斯分布的初态密度，沿短轴和长轴的标准差分别为 σ₁ 和 σ₂。转过 180° 后，两条轴与原来重合。右图的虚线圆代表各向同性发射，实线半径与虚线半径之比，就是该方向的粒子产额相对于平均值的倍数。')));
+      const equations=el('div','flow-equations');
+      equations.lang='en';
+      equations.append(el('span','','ε₂ = (σ₂² − σ₁²) / (σ₂² + σ₁²)'),el('span','','v₂ = 0.25 ε₂'),el('span','','dN/dφ ∝ 1 + 2v₂ cos[2(φ − Ψ₂)]'));
+      const note=el('div','',choose(
+        'This example keeps only the second harmonic and assumes a linear response. I chose 0.25 for illustration. The plots contain no LHCb measurements.',
+        '这里只保留二阶谐波，假设椭圆流与初态偏心率成正比。系数 0.25 是为演示选取的，图中没有使用 LHCb 的测量数据。'));
+      more.append(equations,note,external(choose('Further reading on hydrodynamic response','延伸阅读 · 流体力学响应'),'https://arxiv.org/abs/1511.03896','flow-reference'));
+      reason.append(result,more);
+      figure.append(caption,graph,controls,reason);
+
+      const planes=graph.querySelectorAll('.flow-plane');
+      let plotted;
+      function update(){
+        const {epsilon,angle}=flow;
+        for(const [control,n,text] of [[eccentricity,epsilon,epsilon.toFixed(2)],[orientation,angle,angle+'°']]){
+          control.input.value=n;
+          control.input.style.setProperty('--fill',n/control.input.max*100+'%');
+          control.input.setAttribute('aria-valuetext',text);
+          control.value.textContent=text;
+        }
+        // Ψ₂ is periodic in π, but the handle must follow a full turn.
+        const bearing=angle+(flow.flipped?180:0);
+        for(const plane of planes)plane.setAttribute('transform','rotate('+(-bearing)+')');
+        if(epsilon===plotted)return;
+        plotted=epsilon;
+        const v=.25*epsilon;
+        const ratio=((1+2*v)/(1-2*v)).toFixed(2);
+        eps.textContent='ε₂ = '+epsilon.toFixed(2);
+        v2.textContent='v₂ = '+v.toFixed(4).replace(/0$/,'');
+        const message=epsilon?choose(
+          'Pressure falls more steeply along the short axis, so the fluid expands faster that way. In this model the particle yield along the short axis is '+ratio+' times that along the long axis.',
+          '沿短轴方向，压强下降得更快，流体膨胀也更快。模型中，沿短轴方向的粒子产额是沿长轴方向的 '+ratio+' 倍。'):choose(
+          'With a circular initial shape, this model gives the same particle yield in every direction. Rotating the axes leaves the circle unchanged.',
+          '初态为圆形时，模型中各方向的粒子产额相同。此时旋转坐标轴，分布也不会改变。');
+        if(result.textContent!==message)result.textContent=message;
+        plotFlow(graph,epsilon,v);
+      }
+      reset.addEventListener('click',()=>{Object.assign(flow,initialFlow);update();});
+      // The two handles track the same unoriented axis (period π). Capturing
+      // on the fixed dial avoids losing a drag when the moving point crosses 0.
+      for(const dial of graph.querySelectorAll('.flow-dial')){
+        const grip=dial.querySelector('.flow-grip');
+        // Some touch browsers resolve pan gestures at the SVG viewport,
+        // ignoring touch-action on its individual circles. Only claim the dot.
+        grip.addEventListener('touchstart',e=>{
+          if(e.cancelable&&e.touches.length===1)e.preventDefault();
+        },{passive:false});
+        grip.addEventListener('pointerdown',e=>{
+          if(e.button||!e.isPrimary)return;
+          dial.setPointerCapture(e.pointerId);
+        });
+        dial.addEventListener('pointermove',e=>{
+          if(!dial.hasPointerCapture(e.pointerId))return;
+          const r=dial.getBoundingClientRect();
+          const dx=e.clientX-r.left-r.width/2,dy=r.top+r.height/2-e.clientY;
+          if(Math.hypot(dx,dy)<8)return;
+          const degrees=(Math.round(Math.atan2(dy,dx)*180/Math.PI)+360)%360;
+          flow.flipped=degrees>180;
+          flow.angle=flow.flipped?degrees-180:degrees;
+          update();
+        });
+      }
+      update();
+      return figure;
+    }
     function research(){
       meta.classList.add('institutions');
       const slash=el('span','institution-separator','/');
@@ -553,6 +745,7 @@
         if(copy.detail)body.append(el('p','',copy.detail));
         if(id==='thesis')body.append(documents());
         row.append(label,body);
+        if(id==='current')row.append(ellipticFlow());
         return row;
       };
       const group=el('section','neutrino-group');
@@ -719,10 +912,18 @@
       area?.replaceChildren();
       renderers[page]?.();
       markFragment();
-      if(area&&location.hash){
+      // A language change can alter the number of lines above the graph.
+      // Hold its position if the reader was already looking at the dials.
+      const savedTop=dialTop;
+      dialTop=undefined;
+      if(area&&(location.hash||savedTop!=null)){
         const before=location.href;
         requestAnimationFrame(()=>{
           if(signal.aborted||location.href!==before)return;
+          if(savedTop!=null){
+            scrollBy({top:$('.flow-graph').getBoundingClientRect().top-savedTop,behavior:'instant'});
+            return;
+          }
           try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'});}catch{}
         });
       }

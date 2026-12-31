@@ -7,6 +7,29 @@
   position:fixed;display:block;inset:0;width:100%;height:100%;z-index:-1;view-transition-name:rail;
 }
 :root.page-turn .site-header{view-transition-name:masthead;transition:none}
+/* The same bead leaves the introduction and lands under the active tab.
+   The moving image pair bows slightly while its group tracks the two boxes. */
+.role-point{
+  position:absolute;pointer-events:none;view-transition-name:role-point;
+  width:9px;height:9px;border-radius:50%;background:var(--ink);
+  left:calc(100% + .7em - 4.5px);top:calc(50% - 4.5px);
+}
+#tagline .phrase:has(.role-point) .role-cue{visibility:hidden}
+.main-nav a .role-point{top:calc(100% + 3px);left:calc(50% - 4.5px)}
+[data-scene=trace] .role-point{background:var(--red);box-shadow:0 0 8px #f61425}
+[data-scene=nocturne] .role-point{background:#fff;box-shadow:0 0 6px 2px #b4caff,0 0 18px 3px #515dff}
+[data-scene=strata] .role-point{background:var(--signal);border:1.5px solid var(--ink)}
+[data-scene=print] .role-point{background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px var(--ink)}
+::view-transition-group(role-point){z-index:6;animation-duration:.59s;animation-timing-function:cubic-bezier(.28,.04,.28,1)}
+::view-transition-image-pair(role-point){animation:roleArc .65s ease both}
+::view-transition-new(role-point){animation:none;mix-blend-mode:normal}
+::view-transition-old(role-point){animation:none;opacity:0}
+@keyframes roleArc{
+  0%{opacity:1}
+  34%{translate:0 min(5vh,36px);scale:1.25}
+  80%{opacity:1;translate:0 0;scale:1}
+  100%{opacity:0;scale:.25}
+}
 :root.page-turn .site-header :is(.main-nav,.nav-current,.main-nav a){transition:none}
 :root.turn-in.tab-change .nav-current{animation:tabTravel .43s cubic-bezier(.3,.72,.19,1) both}
 :root[data-scene=trace].turn-in.tab-change .nav-current{animation-timing-function:steps(15);animation-duration:.26s}

@@ -100,13 +100,23 @@
         return;
       }
       turns.prepare(previous,next,back,next==='note'?dest:last);
+      // Capture a single point twice. The browser interpolates its actual
+      // endpoints even when the masthead reflows between the two documents.
+      const point=trigger?.matches('#tagline .phrase')&&document.createElement('span');
+      if(point){
+        point.className='role-point';
+        point.setAttribute('aria-hidden','true');
+        trigger.append(point);
+      }
       const transition=document.startViewTransition(()=>{
         if(serial!==job)return;
         root.classList.add('turn-in');
         swap();
         turns.connectTitle();
+        if(point)document.querySelector('.main-nav a[aria-current="page"]')?.append(point);
       });
       turns.watch(transition,false);
+      if(point)transition.finished.then(()=>point.remove(),()=>point.remove());
       transition.finished.catch(swap);
     }
     document.addEventListener('click',event=>{
