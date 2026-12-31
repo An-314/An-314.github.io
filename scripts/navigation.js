@@ -30,6 +30,20 @@
       }
       return cache.get(name);
     }
+    // On in-page navigation only the fragment is imported. The standalone
+    // document also loads the same script when opened directly or offline.
+    let flowReady;
+    function ensureFlow(){
+      if(window.mountEllipticFlow)return;
+      if(!flowReady)flowReady=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src=new URL('scripts/flow.js',directory);
+        script.onload=()=>window.mountEllipticFlow?resolve():reject(Error('Figure unavailable'));
+        script.onerror=reject;
+        document.head.append(script);
+      });
+      return flowReady;
+    }
     function warm(){
       if(navigator.connection?.saveData)return;
       for(const file of core)load(file).catch(()=>{});
@@ -70,7 +84,7 @@
         return;
       }
       let content;
-      try { content=await load(fileAt(dest)); }
+      try { [content]=await Promise.all([load(fileAt(dest)),next==='research'&&ensureFlow()]); }
       catch { if(serial===job){if(pop)location.reload();else location.assign(dest);} return; }
       if(serial!==job)return;
       const node=document.importNode(content,true);
