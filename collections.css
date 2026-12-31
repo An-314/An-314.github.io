@@ -158,22 +158,22 @@ details[open]>summary .switch-glyph::after{transform:rotate(0)}
 .records #elliptic-flow{scroll-margin-top:.44rem}
 .flow-figure :is(h4,dl,dd,dt,p){margin:0}
 .flow-figure :is(h4,button){font-weight:550}
-.flow-head,.fl-actions,.fl-actions button,.fl-heading,.fl-info,.fl-sources{display:flex;align-items:center}
+.flow-head,.fl-actions,.fl-actions button,.fl-heading,.fl-info{display:flex;align-items:center}
 .flow-head{flex-wrap:wrap;gap:.5rem 1.15rem;margin-bottom:1.4rem}
 .records .flow-head h3{font-size:clamp(1.44rem,2.14vw,2.26rem);line-height:1.16;letter-spacing:-.03em}
 .fl-actions{margin-left:auto;gap:1rem}
 .fl-actions button{gap:.4rem;min-height:2.5rem;font-size:.9rem;justify-content:center}
 .fl-actions .icon,.fl-heading .icon{width:1.08em;height:1.08em}
 .flow-play{padding-inline:.9rem;background:var(--ink);color:var(--paper)}
-.flow-reset,.flow-model,.fl-tip,.fl-index,.fl-scores dt,.fl-eta-name,.fl-eta-ticks{color:var(--muted)}
-.fl-actions button:is(:hover,:focus-visible),.flow-reference:hover,.flow-details summary:hover{
+.flow-reset,.flow-model,.fl-tip,.fl-index,.fl-scores dt{color:var(--muted)}
+.fl-actions button:is(:hover,:focus-visible){
   text-decoration:underline;text-underline-offset:.23em
 }
-.flow-model,.fl-index,.fl-info,.flow-value,.fl-scores,.fl-chart-title,.fl-formula,.fl-eta,.fl-eta-name,.fl-eta-ticks,.fl-sources{
+.flow-model,.fl-index,.fl-info,.flow-value,.fl-scores,.fl-chart-title{
   font:500 .84rem/1.45 var(--code);font-variant-numeric:tabular-nums
 }
 .flow-model,.fl-tip{font-size:.79rem}
-.flow-graph,.fl-notes,.fl-analysis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--panel-gap)}
+.flow-graph,.fl-analysis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--panel-gap)}
 .fl-stage{min-width:0;display:grid;grid-template-rows:subgrid;grid-row:span 5}
 .fl-heading{gap:.72rem;letter-spacing:-.02em;font-size:clamp(1rem,1.39vw,1.4rem);line-height:1.25}
 .fl-index{flex:none;letter-spacing:0;white-space:nowrap;border-top:2px solid var(--spot);padding:.08em .2em 0}
@@ -231,8 +231,8 @@ details[open]>summary .switch-glyph::after{transform:rotate(0)}
 .fl-track-a{stroke:var(--dial);stroke-width:2}
 .fl-track-b,.fl-track-a{stroke-linecap:round}
 .fl-analysis{
-  align-items:center;margin-top:1.3rem;padding:1.35rem 0 1.15rem;
-  border-block:1px solid var(--rule);row-gap:.95rem
+  align-items:center;margin-top:1.3rem;padding-top:1.35rem;
+  border-top:1px solid var(--rule);row-gap:.95rem
 }
 .fl-plot{width:min(100%,25rem);justify-self:center}
 .fl-chart-title{white-space:pre-wrap;margin-bottom:.45rem}
@@ -246,50 +246,16 @@ details[open]>summary .switch-glyph::after{transform:rotate(0)}
 .fl-scrub input::-webkit-slider-thumb{appearance:none;width:1px}
 .fl-scrub input::-moz-range-thumb{width:1px;border:none}
 .fl-scrub:has(input:focus-visible){outline:2px solid var(--dial);outline-offset:3px}
-.fl-scrub:is(:hover,:focus-within) :is(.fl-mark,.fl-dot-v,.fl-dot-e){r:5.1px}
-.fl-history{margin:1.1rem 0 .95rem}
-.fl-history .fl-chart-title{display:flex;justify-content:space-between;align-items:center;gap:.5em;font-size:.78rem}
-.fl-key-e,.fl-key-v{display:inline-flex;gap:.36em;align-items:center}
-.fl-key-e::before,.fl-key-v::before{content:"";width:1.2em;border-top:2px dashed var(--dial)}
-.fl-key-v::before{border-top:2px solid var(--track)}
-.fl-history-e{stroke:var(--dial);stroke-dasharray:4 3;stroke-width:1.6}
-.fl-history-v{stroke:var(--track);stroke-width:2.25}
-.fl-dot-e,.fl-dot-v{fill:var(--dial);stroke:var(--paper);stroke-width:1.2}
-.fl-dot-v{fill:var(--track)}
-.fl-time-cursor{stroke:var(--dial);stroke-width:1.2;opacity:.7}
+.fl-scrub:is(:hover,:focus-within) .fl-mark{r:5.1px}
 .fl-zero{opacity:.75;stroke-dasharray:4 3}
 .fl-curve{stroke:var(--track);stroke-width:2.35}
 .fl-curve-fill{fill:var(--pulse);opacity:.2}
 .fl-cursor{stroke:var(--spot);stroke-width:1.25}
 .fl-pairing{grid-column:span 2}
-.fl-pairing h4,.fl-note h4{font-size:1.08rem;letter-spacing:-.02em;padding-bottom:.35rem}
+.fl-pairing h4{font-size:1.08rem;letter-spacing:-.02em;padding-bottom:.35rem}
 .fl-scores{display:flex;flex-wrap:wrap;gap:.6rem 1rem;justify-content:space-between;padding-top:.95rem}
 .fl-scores dd{font-size:clamp(.89rem,1.15vw,1.14rem);letter-spacing:-.03em}
 .fl-scores dt{font-size:.8rem}
-.flow-details summary{display:flex;align-items:center;gap:.7rem;width:fit-content;min-height:3rem;cursor:pointer;list-style:none;font-size:.93rem;padding-top:.5rem}
-.flow-details summary::-webkit-details-marker{display:none}
-.flow-details summary::before{content:"+";font:500 1.15rem/1 var(--code)}
-.flow-details[open] summary::before{content:"−"}
-.fl-notes{padding-top:1.1rem;row-gap:1.6rem}
-.fl-note{min-width:0}
-.fl-note p+p,.fl-formula+p,.fl-note .fl-formula,.fl-sources{margin-top:.85rem}
-.fl-eta,.fl-eta-ticks{display:flex;text-align:center;justify-content:space-between}
-.fl-eta{margin-top:.95rem;border:1px solid var(--rule)}
-.fl-eta span{flex:1;padding:.35rem 0;background:var(--ink);color:var(--paper)}
-.fl-eta .fl-gap{background:repeating-linear-gradient(-55deg,var(--faint) 0 2px,transparent 2px 5px);color:var(--ink)}
-.fl-eta-name{text-align:center;margin-bottom:.8rem}
-.fl-shapes{width:min(100%,24rem);margin:.75rem auto 1rem}
-.fl-clusters{display:block;width:100%;aspect-ratio:310/128}
-.fl-clusters text{font:500 13px var(--code);text-anchor:middle;fill:var(--ink)}
-.fl-links,.fl-shell{stroke:var(--dial);stroke-width:.8;opacity:.78}
-.fl-links{stroke-dasharray:2.8 3}
-.fl-shell{opacity:.52}
-.fl-seed{fill:var(--dial)}
-.fl-extra{fill:var(--spot);stroke:var(--dial);stroke-width:.8}
-.fl-formula{color:var(--hot);font-size:.9rem}
-.fl-sources{flex-wrap:wrap;gap:.48rem .88rem}
-.records a.flow-reference{display:inline-block;color:var(--hot);text-decoration:underline;text-underline-offset:.22em}
-.flow-reference:hover{ text-decoration-thickness:2px }
 
 /* Rendering follows the material of each edition. */
 [data-scene=trace] .flow-figure{--pulse:#315fff;--spot:var(--red);--track:#537cff;--knob-radius:1px}
@@ -305,15 +271,12 @@ details[open]>summary .switch-glyph::after{transform:rotate(0)}
 [data-scene=strata] .fl-hatch{stroke-width:2.4}
 [data-scene=strata] .fl-index{background:var(--signal);border:none;color:var(--ink);padding:.12rem .34rem}
 [data-scene=strata] .fl-curve-fill{opacity:.85}
-[data-scene=strata] .fl-history-v{stroke:#826100}
-[data-scene=strata] .fl-key-v::before{border-color:#826100}
-[data-scene=strata] .fl-dot-v{fill:#826100}
 [data-scene=nocturne] .flow-figure{--pulse:#8695ff;--spot:#e9edff;--track:var(--accent);--dial:#d0ddff;--fog:.33}
 [data-scene=nocturne] .fl-ticks,[data-scene=nocturne] .fl-ionticks{opacity:.42}
 [data-scene=nocturne] :is(.fl-lens,.fl-edge,.fl-bead,.fl-arrows,.fl-curve){filter:drop-shadow(0 0 3.5px #9fa8ffbd)}
 [data-scene=nocturne] .fl-ray{stroke-width:.6}
 :root[data-scene=nocturne][lang=en] .records .flow-head h3{font:italic clamp(2.05rem,3.45vw,3.45rem)/1.08 Instrument,Georgia,serif;letter-spacing:0}
-:root[data-scene=nocturne][lang=en] :is(.fl-heading,.fl-pairing h4,.fl-note h4){font:italic 1.6rem/1.15 Instrument,Georgia,serif;letter-spacing:0}
+:root[data-scene=nocturne][lang=en] :is(.fl-heading,.fl-pairing h4){font:italic 1.6rem/1.15 Instrument,Georgia,serif;letter-spacing:0}
 [data-scene=print] .flow-figure{--pulse:var(--folio);--spot:var(--folio);--track:#bb3811;--knob-radius:1px;border-top-style:solid}
 [data-scene=print] .fl-dots{stroke-width:1.9;opacity:.85}
 [data-scene=print] .fl-rim,[data-scene=print] .fl-edge,[data-scene=print] .fl-nucleus{stroke-width:2.2;opacity:1}
@@ -328,8 +291,6 @@ details[open]>summary .switch-glyph::after{transform:rotate(0)}
   .fl-scores dd{font-size:.9rem}
   .fl-chart-title{font-size:.76rem}
   .fl-info{font-size:.78rem;padding-bottom:.45rem}
-  .fl-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fl-note:last-child{grid-column:1/-1}
 }
 @media(max-width:790px){
   .flow-head{display:grid;grid-template-columns:1fr auto;gap:.32rem .5rem;margin-bottom:1.1rem}
@@ -374,10 +335,7 @@ details[open]>summary .switch-glyph::after{transform:rotate(0)}
   .flow-control,.flow-value{font-size:.85rem}
   .fl-scores{gap:.7rem 1.1rem}
   .fl-scores dt{font-size:.76rem}
-  .fl-notes{grid-template-columns:minmax(0,1fr)}
   .records .flow-figure .fl-copy{padding-top:.3rem}
-  .flow-details summary{font-size:.85rem}
-  .fl-sources a{padding:.3rem 0}
 }
 @media(max-width:395px){
   .fl-stage{grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:.7rem}

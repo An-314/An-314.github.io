@@ -258,7 +258,7 @@
     ['about','About Ji’an Liu','关于刘骥安','AnZreww An-314 contact mail Twitter GitHub 邮箱'],
     ['about#friends','Friends','友链','友人 links '+library.friends.flat().join(' ')],
     ['research','Research','研究','CERN LHCb THU particle physics 粒子物理 高能物理 '+JSON.stringify(library.researchIntro)],
-    ['research#elliptic-flow','Elliptic flow · Interactive model','椭圆流 · 交互示意图','v2 v₂ epsilon2 ε₂ eccentricity azimuthal anisotropy collective expansion two-particle correlations cumulant hydrodynamics 初态几何 偏心率 集体流 集体动力学演化 各向异性流 椭圆流 末态观测量 交互示意图 二粒子关联 累积量 赝快度'],
+    ['research#elliptic-flow','Elliptic flow · Interactive model','椭圆流 · 交互示意图','v2 v₂ epsilon2 ε₂ eccentricity azimuthal anisotropy collective expansion two-particle correlations cumulant hydrodynamics 初态几何 偏心率 集体流 集体动力学演化 各向异性流 椭圆流 末态观测量 交互示意图 二粒子关联 累积量'],
     ['research#conferences','Conferences','会议与交流','meetings '+JSON.stringify(library.meetings)],
     ['portal','Personal portal','个人入口','campus services 个人门户 清华 校园网'],
     ['portal#hedgedoc','HedgeDoc · Personal memos','HedgeDoc · 个人备忘录','doc.anzreww.top:8888 hedgedoc memo 备忘 个人门户 校园网'],

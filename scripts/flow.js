@@ -219,122 +219,8 @@
     set(g('.fl-curve'),'d',curve);
     set(g('.fl-curve-fill'),'d',curve+'V0H0Z');
   }
-  // The trajectory and the projected momentum anisotropy share a scale.
-  // Rebuild only when the initial condition changes, not on every frame.
-  function historyPlot(){
-    return '<svg viewBox="-42 -39 335 101" class="fl-chart" fill="none" aria-hidden="true" focusable="false">'+
-      '<path class="fl-chart-grid" d="M0 -30H280M0 0H280M0 30H280M140 -30V30M0 -30V30M280 -30V30"/>'+
-      '<g text-anchor="end"><text x="-7" y="-26">0.6</text><text x="-7" y="4">0.3</text><text x="-7" y="34">0</text></g>'+
-      '<text x="0" y="50">0%</text><text x="140" y="50" text-anchor="middle">50%</text><text x="280" y="50" text-anchor="end">100%</text>'+
-      '<path class="fl-history-e"/><path class="fl-history-v"/><path class="fl-time-cursor" d="M0 -31V31"/>'+
-      '<circle class="fl-dot-e" r="3.5"/><circle class="fl-dot-v" r="3.5"/></svg>';
-  }
-  function paintHistory(g,track){
-    let eps='',v='';
-    for(let i=0;i<=70;i++){
-      const {spatial,v2}=track.at(i/70);
-      eps+=(i?'L':'M')+point(4*i,30-100*spatial);
-      v+=(i?'L':'M')+point(4*i,30-100*v2);
-    }
-    set(g('.fl-history-e'),'d',eps);
-    set(g('.fl-history-v'),'d',v);
-  }
-
-  // A schematic projection of possible intrinsic cluster arrangements.
-  // The illustrative coordinates never enter the collision calculation.
-  function clusters(){
-    const tetra=[[-17,-21],[21,-13],[-10,24],[8,6]];
-    function draw(positions){
-      const links=[[0,1],[0,2],[1,2],[0,3],[1,3],[2,3]];
-      if(positions.length>4)links.push([1,4],[2,4],[3,4]);
-      const path=links.map(([a,b])=>'M'+point(...positions[a])+'L'+point(...positions[b])).join('');
-      const blobs=positions.map(([x,y],i)=>
-        '<g transform="'+move(x,y)+'"><circle r="25" fill="url(#fl-alpha)"/>'+
-        '<circle r="15" class="fl-shell"/><circle r="10" class="fl-shell"/>'+
-        '<circle r="2.4" class="'+(i===4?'fl-extra':'fl-seed')+'"/></g>').join('');
-      return '<path class="fl-links" d="'+path+'"/>'+blobs;
-    }
-    return '<svg viewBox="0 0 310 128" class="fl-clusters" fill="none" aria-hidden="true" focusable="false">'+
-      '<defs>'+gradient('fl-alpha')+'</defs><path class="fl-chart-grid" d="M155 4V124"/>'+
-      '<g transform="translate(76 50)">'+draw(tetra)+'</g>'+
-      '<g transform="translate(218 50)">'+draw([...tetra,[55,7]])+'</g>'+
-      '<text x="77" y="119">¹⁶O · 4α</text><text x="233" y="119">²⁰Ne · ¹⁶O + α</text></svg>';
-  }
-  function notes({el,choose:tr,external,data,state},history){
-    const details=el('details','flow-details');
-    details.open=!!state.expanded;
-    details.addEventListener('toggle',()=>{if(details.isConnected)state.expanded=details.open});
-    details.append(el('summary','',tr('How I measure flow at LHCb · Model and references','我在 LHCb 怎样测量流 · 模型与参考文献')));
-    const body=el('div','fl-notes');
-    const block=(en,zh)=>{
-      const section=el('section','fl-note');
-      section.append(el('h4','',tr(en,zh)));
-      body.append(section);
-      return section;
-    };
-    const prose=(en,zh)=>el('p','',tr(en,zh));
-    const eq=markup=>{
-      const node=el('div','fl-formula');
-      node.innerHTML=markup;
-      return node;
-    };
-    const pdf=(en,zh,page)=>external(tr(en,zh),'assets/research/'+data.documents[0].file+'.pdf#page='+page,'flow-reference');
-    const ref=(label,id)=>external(label,'https://arxiv.org/abs/'+id,'flow-reference');
-    const sources=(...items)=>{
-      const sources=el('div','fl-sources');
-      sources.append(...items);
-      return sources;
-    };
-    const experiment=block('Which pairs count?','哪些粒子可以配对？');
-    experiment.append(prose(
-      'In my thesis I split tracks into two pseudorapidity intervals along the beam. I paired a track in A only with tracks in B. The gap reduces short-range correlations from jets and decays.',
-      '我的毕设沿束流方向按赝快度分出两个子事件。只把 A 区的径迹与 B 区的径迹配对，利用中间的间隔压低喷注和衰变等带来的短程关联。'));
-    const eta=el('div','fl-eta');
-    eta.append(el('span','','A'),el('span','fl-gap','Δη = 1'),el('span','','B'));
-    const ticks=el('div','fl-eta-ticks');
-    for(const tick of ['2','3','4','5'])ticks.append(el('span','',tick));
-    const etaLabel=el('div','fl-eta-name',tr('Pseudorapidity η','赝快度 η'));
-    etaLabel.append(el('sub','','beam'));
-    set(eta,'aria-label',tr('A between 2 and 3, B between 4 and 5, with a gap of 1 in pseudorapidity','赝快度 A 区从 2 到 3，B 区从 4 到 5，中间相隔 1'));
-    set(eta,'role','img');
-    set(ticks,'aria-hidden','true');
-    experiment.append(eta,ticks,etaLabel,
-      prose('I used Q-vectors to sum the weighted pair contributions over events. The two-particle cumulant gives v₂{2} when it is positive.',
-        '我用 Q 矢量对各事件中符合条件的粒子对加权求平均，得到二粒子累积量。它为正时，开平方就得到 v₂{2}。'),
-      eq('c₂{2} = ⟨⟨cos 2(φ<sub>A</sub> − φ<sub>B</sub>)⟩⟩'),
-      eq('v₂{2} = √c₂{2}'),
-      prose('For independent emission at fixed geometry, v₂{2} equals v₂. With fluctuations but negligible nonflow, it probes the root mean square of v₂.',
-        '固定几何下独立发射时，v₂{2} 等于 v₂。考虑流涨落而忽略非流时，v₂{2} 反映的是 v₂ 的均方根。'),
-      sources(pdf('Thesis §3.2','毕设 §3.2',36),pdf('Subevents §4.4','子事件法 §4.4',49),pdf('Thesis Fig. 5.17','毕设图 5.17',80),ref('[30] Bilandzic et al.','1010.0233')));
-    const thesis=block('Why compare oxygen and neon?','为什么比较氧和氖？');
-    const shapes=el('div','fl-shapes');
-    shapes.innerHTML=clusters();
-    shapes.append(el('div','fl-eta-name',tr('Possible α-cluster shapes · not to scale','可能的 α 团簇构型 · 非等比例示意')));
-    thesis.append(prose(
-      'The nuclei are close in mass. In one picture, four α clusters form a rough tetrahedron in oxygen-16. A fifth cluster gives neon-20 a more elongated shape.',
-      '氧-16 和氖-20 的质量相近。在一种核结构图像中，氧-16 的四个 α 团簇排成近似四面体。氖-20 多出的一个 α 团簇使它更为细长。'),shapes,
-      prose('Even in a head-on collision, nuclear orientation and fluctuations can give the overlap a preferred direction.',
-        '即使是正碰，原子核的取向和初态涨落也能让重叠区呈现方向性。'),
-      prose('In my preliminary analysis at 5.36 TeV per nucleon pair, v₂{2} tended to be larger in central Ne+Ne than in central O+O collisions. The smooth discs above illustrate only the effect of an offset.',
-        '在每核子对质心能量为 5.36 TeV 的数据中，我的初步分析看到，中心 Ne+Ne 碰撞的 v₂{2} 有高于 O+O 的趋势。上图的光滑圆盘只展示两核错开产生的几何效应。'),
-      sources(pdf('Thesis Fig. 1.6','毕设图 1.6',21),pdf('Thesis Fig. 6.1','毕设图 6.1',89),ref('[4] Giacalone et al.','2402.05995'),ref('[6] ATLAS','2509.05171')));
-    const model=block('What the model assumes','图中的数值从哪里来？');
-    model.append(prose(
-      'I match a Gaussian to the transverse widths of the overlap. An ideal, nonrelativistic gas then expands from rest. The initial longitudinal width is 0.6 times the transverse rms scale. I stop at T/T₀ = 0.30.',
-      '用与重叠区横向二阶矩相同的高斯分布作初态，让非相对论理想气体从静止开始膨胀。初始纵向宽度取横向均方根尺度的 0.6 倍，在 T/T₀ = 0.30 时停止演化。'),
-      eq('ε₂ = (Y₀² − X₀²) / (Y₀² + X₀²)'),
-      eq('Xᵢ Ẍᵢ = T/m &nbsp;·&nbsp; T ∝ V<sup>−2/3</sup>'),history,
-      prose('Drag across the curves to see how the spatial eccentricity falls as elliptic flow builds up. At each instant I combine thermal motion with the fluid velocity to predict the angular distribution relative to the initial short axis Ψ₂.',
-        '拖动曲线，观察空间偏心率如何减小、椭圆流如何建立。假设粒子在所选时刻停止相互作用，热运动和集体速度就给出了相对初始短轴 Ψ₂ 的方位角分布。'),
-      eq('v₂ = ⟨cos 2(φ − Ψ₂)⟩'),
-      sources(pdf('Thesis §1.1','毕设 §1.1',18),ref('[12] Busza et al.','1802.04801'),ref(tr('Expansion model · hep-ph/0108067','膨胀模型 · hep-ph/0108067'),'hep-ph/0108067')));
-    details.append(body);
-    return details;
-  }
-
   const defaults={epsilon:.4,angle:18,time:100,delta:60,side:1};
-  window.mountEllipticFlow=options=>{
-    const {el,symbol,choose:tr,state,signal}=options;
+  window.mountEllipticFlow=({el,symbol,choose:tr,state,signal})=>{
     if(state.time==null)Object.assign(state,defaults);
     const figure=el('figure','flow-figure');
     figure.id='elliptic-flow';
@@ -393,7 +279,7 @@
     set(angleInput,'aria-label',tr('Rotate the whole event in degrees','整体旋转碰撞事件，单位为度'));
 
     const analysis=el('div','fl-analysis');
-    // Native range overlays keep the charts usable by keyboard and touch.
+    // Overlay a native range for touch, keyboard and mouse input on the curve.
     function scrub(key,artwork,label){
       const box=el('div','fl-scrub');
       box.innerHTML=artwork;
@@ -409,13 +295,6 @@
     const chart=el('div','fl-plot');
     chart.append(el('div','fl-chart-title',tr('Pair harmonic','二阶关联项')+'   2c₂{2} cos(2Δφ)'),
       scrub('delta',plot(),tr('Pair angle on the correlation curve','在关联曲线上改变粒子对夹角')));
-    const history=el('div','fl-plot fl-history');
-    const legend=el('div','fl-chart-title');
-    const tickLabel=el('span','fl-progress');
-    const epsilonKey=el('span','fl-key-e');
-    const vKey=el('span','fl-key-v');
-    legend.append(epsilonKey,vKey,tickLabel);
-    history.append(legend,scrub('time',historyPlot(),tr('Time on the eccentricity and flow curves','在偏心率与椭圆流曲线上调节演化进度')));
     const pairing=el('div','fl-pairing');
     const pairTitle=el('h4','',tr('How do we measure v₂?','怎样从粒子对测出 v₂？'));
     const how=el('p','',tr(
@@ -435,8 +314,7 @@
     const measured=score('Two-particle flow','二粒子流','v₂{2}','fl-result');
     pairing.append(pairTitle,how,scores);
     analysis.append(chart,pairing);
-    const details=notes(options,history);
-    figure.append(caption,graph,analysis,details);
+    figure.append(caption,graph,analysis);
 
     const nodes=new Map();
     const g=selector=>{
@@ -468,7 +346,6 @@
       if(shape){
         track=trajectory(epsilon);
         paintGeometry(g,track.d);
-        paintHistory(g,track);
         control('epsilon',epsilon.toFixed(2));
         write(first.copy,epsilon?tr(
           'Seen along the beam, two nuclei of radius R pass with their centres a distance b apart. The dot marks the short axis of the overlap.',
@@ -492,13 +369,6 @@
         paintField(g,track,frame);
         paintYield(g,frame);
         paintPlot(g,frame);
-        const x=2.8*time;
-        set(g('.fl-time-cursor'),'transform',move(x,0));
-        set(g('.fl-dot-e'),'transform',move(x,30-100*frame.spatial));
-        set(g('.fl-dot-v'),'transform',move(x,30-100*frame.v2));
-        write(epsilonKey,'ε₂ = '+frame.spatial.toFixed(2));
-        write(vKey,'v₂ = '+frame.v2.toFixed(3));
-        write(tickLabel,Math.round(time)+'%');
         write(middle.readout,'T/T₀ = '+frame.T.toFixed(2));
         write(spatial,'ε₂(t) = '+frame.spatial.toFixed(2));
         write(last.readout,'v₂ = '+frame.v2.toFixed(3));

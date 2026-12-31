@@ -516,7 +516,7 @@
     // Keep the reader's experiment intact when translating the page.
     const flow={};
     let flowAnchor,flowLife;
-    const flowSections=()=>area.querySelectorAll('.flow-head,.fl-stage,.fl-analysis,.flow-details summary,.fl-note,.fl-history,.fl-shapes,.fl-eta');
+    const flowSections=()=>area.querySelectorAll('.flow-head,.fl-stage,.fl-analysis');
     if(page==='research'){
       signal.addEventListener('abort',()=>flowLife?.abort(),{once:true});
       document.addEventListener('beforelanguagechange',()=>{
@@ -533,7 +533,7 @@
     function ellipticFlow(){
       flowLife?.abort();
       flowLife=new AbortController();
-      return window.mountEllipticFlow({el,symbol,choose,external,data,state:flow,signal:flowLife.signal});
+      return window.mountEllipticFlow({el,symbol,choose,state:flow,signal:flowLife.signal});
     }
     function research(){
       meta.classList.add('institutions');
@@ -743,7 +743,7 @@
       renderers[page]?.();
       markFragment();
       // Translation reflows each caption independently on narrow screens.
-      // Keep the active stage or expanded inset at its previous height.
+      // Keep the active stage or pair chart at its previous height.
       const anchor=flowAnchor;
       flowAnchor=undefined;
       if(area&&(location.hash||anchor)){
